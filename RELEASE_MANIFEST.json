@@ -1,0 +1,1364 @@
+{
+  "schema": "a7c-ovl24-github-release-manifest-v1",
+  "release": "a7c-github-release-20261221",
+  "release_date": "2026-12-21",
+  "title": "A7C 2.03 OVL24 模块化菜单叠层：fix2 公开源码、文档与脱敏证据快照",
+  "target": {
+    "camera": "Sony ILCE-7C (A7C first generation)",
+    "firmware": "2.03",
+    "version_lock": "39119_08.2026013101",
+    "usb_entry": "MSC 054C:0D29 -> service mode 054C:0336 via reviewed existing chain"
+  },
+  "status": {
+    "release_kind": "curated fix2 source, documentation and redacted evidence snapshot; no raster assets; no deployable/flashable binary; no deployment runner or host runtime",
+    "current_version": "fix2",
+    "fix2_owner_confirmed_real_device_passed": true,
+    "fix2_owner_confirmed_at": "2026-12-21T17:54:00+08:00",
+    "fix2_owner_statement": "现在测试通过了",
+    "fix2_evidence_source": "owner report at 2026-12-21 17:54 +08:00",
+    "fix2_host_install_receipt_provided": false,
+    "fix2_per_item_results_provided": false,
+    "fix2_photos_or_logs_provided": false,
+    "fix2_root_cause": "inherited OVL15 event->ACT direction: ovl15_fullmenu.h swapped physical RIGHT/LEFT press constants; fix1 compensated only in ovl22_bridge.c map_action(), so menu_apply() parent/other columns stayed reversed; fix2 fixes the source constants, removes the bridge compensation, and restores the canonical gateway condition",
+    "fix2_semantic_changed_lines": 5,
+    "fix2_changed_files": [
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_fullmenu.h",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_bridge.c"
+    ],
+    "fix2_source_synced_to_pin": true,
+    "fix2_offline_source_rebuild_verified": true,
+    "fix2_offline_host_truth_test": "PASS: 22 checks; fix1-constant negative control caught (rc=1)",
+    "fix2_offline_qemu_checks": "27/27 checks; 29 physical presses; no direction reversal; 8/8 other columns stable frames match fix1 baseline",
+    "fix2_public_package_contains_binary": false,
+    "old_version_owner_confirmed_real_device_success": true,
+    "old_version_regressions": [
+      "LEFT/RIGHT physical semantics reversed",
+      "secondary-menu 1-5 numeric badges missing under factory font"
+    ],
+    "fix1_code_host_qemu_complete": true,
+    "fix1_update_deployment_attempts": 2,
+    "fix1_first_deployment_attempt": {
+      "invoked_at": "2026-12-21T00:19:35+08:00",
+      "stop_gate": "F5 pre-install stock/zero gate",
+      "stop_observation": "STATE hooks=v2 v1_build=-1 shim=shim; MLV2_RESULT=0 changed=0",
+      "install_used": 0,
+      "install_sent": false,
+      "install": null,
+      "no_return_timer_started": false,
+      "note": "historical first attempt only; superseded by the 07:27 update deployment"
+    },
+    "fix1_latest_deployment": {
+      "owner_authorized_at": "2026-12-21T07:24:00+08:00",
+      "started_at": "2026-12-21T07:27:59+08:00",
+      "preinstall_gates_passed": true,
+      "f5_state": "STATE hooks=stock v1_build=-1 shim=zero",
+      "f5_mlv2_result": "MLV2_RESULT=0 changed=0",
+      "install_issued_at": "2026-12-21T07:28:22+08:00",
+      "install_used": 1,
+      "install_sent": true,
+      "install_attempts": 1,
+      "host_install_result": "host-no-return (60.1s elapsed, 60.0s budget)",
+      "camera_side_install_result": "unknown (no install receipt or post-install readback; channel dead)",
+      "runner_exit_code": 3,
+      "pack_reused_without_write": true,
+      "owner_cold_booted": true,
+      "owner_observed_installed": true,
+      "owner_observed_at": "2026-12-21T07:40:00+08:00"
+    },
+    "fix1_install_used": 1,
+    "fix1_install_sent": true,
+    "fix1_installed_on_camera": true,
+    "fix1_owner_confirmed_installed": true,
+    "fix1_owner_confirmation_time": "2026-12-21T07:40:00+08:00",
+    "fix1_owner_ui_and_1_to_5_badges_verified": true,
+    "fix1_owner_ui_and_1_to_5_badges_observation": "owner visually confirmed UI and numeric badges 1-5 have no problems",
+    "fix1_left_right_keys_still_reversed": true,
+    "fix1_owner_left_right_observation": "physical RIGHT returns to the previous level; physical LEFT enters the next level",
+    "fix1_real_device_verified": false,
+    "fix1_overall_real_device_verdict": "HISTORICAL: fix1 is installed and UI/1-5 badges were owner-confirmed, but left/right keys were still reversed; fix1 overall was not real-device GO",
+    "fix1_install_receipt_received": false,
+    "next_owner_action": "this public file release has no pending camera gate; any future version, deployment, further acceptance or uninstall is a separate owner decision; the package contains no deployment tools",
+    "public_raster_image_count": 0,
+    "locally_required_generated_tables": [
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_icon_masks.h",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl24_badge_digit_rects.h"
+    ],
+    "generated_tables_included": false,
+    "privacy_license_release_gate": "GO_AFTER_CONSERVATIVE_CLEANUP_2026-12-21",
+    "release_gate_is_not": "a legal opinion, non-infringement guarantee, or deployment authorization; fix2 real-device status is only the owner's 2026-12-21 17:54 report"
+  },
+  "pins": {
+    "core": {
+      "bytes": 11032,
+      "sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+      "fnv1a32": "01dfa030"
+    },
+    "req": {
+      "bytes": 1168,
+      "sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+      "fnv1a32": "12e386f8"
+    },
+    "guard": {
+      "bytes": 13436,
+      "sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+      "fnv1a32": "87d13be7"
+    },
+    "fix2_mod": {
+      "bytes": 104760,
+      "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+      "fnv1a32": "90e1e169"
+    },
+    "fix2_bundle": {
+      "bytes": 130396,
+      "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+      "fnv1a32": "d0d5f5f3"
+    },
+    "pack_unchanged": {
+      "bytes": 84032,
+      "sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+      "fnv1a32": "393ded2c"
+    },
+    "fix1_mod": {
+      "bytes": 104772,
+      "sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+      "fnv1a32": "c1856301"
+    },
+    "fix1_bundle": {
+      "bytes": 130408,
+      "sha256": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941",
+      "fnv1a32": "9cc2139b"
+    },
+    "old_mod": {
+      "bytes": 103620,
+      "sha256": "43d7c54c21572565c1b5ec4d2cf4d035bcb11672174956b32c65e31fa91af658",
+      "fnv1a32": "908c31c0"
+    }
+  },
+  "source_sync": {
+    "current_fork": "source/a7c-menu-overlay/src/ovl24-keys-fix2",
+    "source_repository": "private ovl24-fix2-deploy-repo-20261221 src/a7c-menu-overlay/src/ovl24-keys-fix2 (only public-safe text files copied)",
+    "semantic_changed_lines": 5,
+    "changed_files": [
+      {
+        "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_fullmenu.h",
+        "sha256": "75ec4b3715bd473d4395c8718d6fb27230ed7ff5beda093c6c711d16b953d733",
+        "change": "OVL15_KEY_LEFT_PRESS 0x15010072u -> 0x15010082u; OVL15_KEY_RIGHT_PRESS 0x15010082u -> 0x15010072u (2 lines)"
+      },
+      {
+        "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_bridge.c",
+        "sha256": "53b9f89391ff78109c067a2b0dd663ab99cc703ad104756429b0a95ade602f8d",
+        "change": "map_action ACT_LEFT/ACT_RIGHT canonical returns (2 lines) and gateway ACT_RIGHT condition (1 line); comments/context unchanged in meaning"
+      }
+    ],
+    "builder": {
+      "path": "source/a7c-menu-overlay/build_ovl24_keys_fix2.sh",
+      "sha256": "d2c2faff35661f280b79936299ee01578bead4b1b432c8b58fc4d54b940f6a37"
+    },
+    "key_source_hashes": {
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_fullmenu_mod.c": "cfd8c4badcece4b8dec37c3a456d9ccd7ee4e523c674fc542fa515e36f162800",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_model.c": "6ace54604da6de021805ae3bc194f51c46e04916700f35d2fc5026cf6584a9e8",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_backend.c": "97c9d8f26fed003a45135241c27d16eeb90b96d47bf33173a5da2005b995dfc0",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl21_native.c": "53ad0205c3e120eeafd7a404fedc50ef2a9148442324f825ead9f615ef64af77"
+    },
+    "excluded_generated_headers": [
+      "ovl15_icon_masks.h",
+      "ovl24_badge_digit_rects.h"
+    ],
+    "tests": [
+      "source/a7c-menu-overlay/tests/keys_fix2/test_keys_truth_table_host.c",
+      "source/a7c-menu-overlay/tests/keys_fix2/run_host_truth_test.sh"
+    ],
+    "diff": "evidence/fix2-source.diff",
+    "offline_rebuild": {
+      "runs": 2,
+      "byte_identical_across_runs": true,
+      "matches_fix2_pin": true,
+      "mod": {
+        "bytes": 104760,
+        "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+        "fnv1a32": "90e1e169"
+      },
+      "external_arm_toolchain": true,
+      "scratch_copy_outside_release_tree": true,
+      "generated_headers_only_in_scratch_copy": true,
+      "outputs_not_in_release_tree": true,
+      "log": "evidence/fix2-public-rebuild.log"
+    }
+  },
+  "verification": {
+    "verify_release": "PASS (see RELEASE_AUDIT.md and tools/verify_release.py output)",
+    "host_truth_table": "PASS: 22 checks; negative control caught (rc=1)",
+    "abi_host_tests": "PASS: mock-a/mock-b each 968 checks; legacy/strict checks pass; frozen precompiled objects skipped",
+    "source_rebuild": "two runs byte-identical to fix2 mod pin 104760 / 2210e24a...c189b6",
+    "bundle_pin": "core||req||guard||fix2-mod recomputed in memory: 130396 / b0154d00...aa82a9; binaries not shipped",
+    "privacy_license": "manual review + verify_release.py + independent scan; see RELEASE_AUDIT.md",
+    "zip": "CRC + clean extraction + byte equality + deterministic rebuild; see RELEASE_AUDIT.md"
+  },
+  "local_generation": {
+    "required_before_mod_build": true,
+    "headers_not_in_archive": [
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_icon_masks.h",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl24_badge_digit_rects.h"
+    ],
+    "tools": [
+      "tools/gen_rail_masks.py",
+      "tools/gen_badge_digits.py"
+    ],
+    "docs": "docs/BUILD_AND_TEST.md section 5",
+    "upload_outputs": false
+  },
+  "categories": {
+    "meta": {
+      "files": 1,
+      "bytes": 614
+    },
+    "docs": {
+      "files": 21,
+      "bytes": 213651
+    },
+    "assets": {
+      "files": 1,
+      "bytes": 1805
+    },
+    "evidence": {
+      "files": 28,
+      "bytes": 118980
+    },
+    "source": {
+      "files": 119,
+      "bytes": 1094350
+    },
+    "tools": {
+      "files": 5,
+      "bytes": 51575
+    }
+  },
+  "package_totals": {
+    "payload_files": 175,
+    "payload_bytes": 1480975,
+    "metadata_files": 2,
+    "total_files": 177,
+    "total_bytes": 1553421
+  },
+  "metadata_files": [
+    "RELEASE_MANIFEST.json",
+    "SHA256SUMS"
+  ],
+  "sha256sums": {
+    "file": "SHA256SUMS",
+    "entries": "all payload files plus RELEASE_MANIFEST.json",
+    "excludes_self": true
+  },
+  "archive": {
+    "name": "a7c-github-release-20261221.zip",
+    "location": "workspace root (outside this directory)",
+    "sidecar": "a7c-github-release-20261221.zip.sha256",
+    "top_level_directory": "a7c-github-release-20261221/",
+    "deterministic_timestamp_utc": "2026-12-21 00:00:00",
+    "note": "ZIP size and SHA-256 are recorded only by the external sidecar; they cannot be embedded in the archive or in a file that changes the archive hash."
+  },
+  "license": {
+    "project_original": "PolyForm-Noncommercial-1.0.0",
+    "osi_approved_open_source": false,
+    "required_notice": "Copyright (c) 2026 A7C OVL24 contributors.",
+    "scope_file": "NOTICE.md",
+    "third_party_file": "THIRD_PARTY_NOTICES.md",
+    "license_index": "LICENSES/README.md",
+    "unified_relicense": false,
+    "bundled_upstream_materials": [
+      {
+        "origin": "ivica00/bionz-x-research via tinthien7918/sony-a7c-lut-and-menu snapshot",
+        "license": "MIT",
+        "files": [
+          "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/pack_smod.py",
+          "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/mod_v2.ld",
+          "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/reference_layout_a7c203.txt",
+          "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/NOTICE"
+        ]
+      }
+    ],
+    "upstream_conflicts": "tinthien7918 snapshot's umbrella MIT claim over waisiwei-derived components conflicts with waisiwei17 LICENSE/NOTICE (PolyForm NC 1.0.0); chanhf root LICENSE conflicts with NOTICE.md. Conflict unresolved; conflicting components and license copies are excluded from this public package.",
+    "official_derived_images_or_pixel_tables_included": false,
+    "review_date": "2026-12-21",
+    "review_result": "GO for the cleaned package only; not a legal opinion or non-infringement guarantee"
+  },
+  "final_review_removals": {
+    "raster_images_removed": 18,
+    "official_pixel_tables_removed": [
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_icon_masks.h",
+      "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl24_badge_digit_rects.h"
+    ],
+    "embedded_table_redacted_from": [
+      "evidence/source-fix1.diff"
+    ],
+    "unrelated_or_conflicting_license_copies_removed": 6,
+    "privacy_leak_sanitized": "docs/INSTALL.md concrete Windows USB PnP instance suffixes replaced by placeholders; host-specific default toolchain paths replaced by PATH/environment variables.",
+    "fix2_update": "generated tables were not copied into the public fix2 tree; fix1 fork and its generated-table paths were removed from the public source snapshot",
+    "original_unpublished_evidence_modified": false
+  },
+  "excluded": [
+    "nflasha or full/partition backups",
+    "firmware containers/updaters",
+    "official fonts (.ttf/.ltt), raw official asset dumps, a7c2_ui.pack",
+    "all raster screenshots, contact sheets, diff images and owner photographs",
+    "ovl15_icon_masks.h and ovl24_badge_digit_rects.h (generate locally from rights-cleared inputs, never upload)",
+    "unresolved upstream-license components and unrelated conflicting license copies",
+    "deployable mod/bundle/pack, live deploy runners, host runtime, watchdog, driver automation",
+    "private fix2 deployment scripts, full host runtime and private logs",
+    "personal sessions, credentials, driver configuration, device serials or concrete USB instance suffixes",
+    "private absolute paths; retained /tmp strings are target-device runtime or throwaway build paths",
+    "caches, venv, node_modules, large QEMU temporary artifacts/runs, old handoff archives, build outputs"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 614,
+      "sha256": "2a565ac84bbd086c0508f626900f2a76159c99f9190eadf5b83d76d4c31cd8a9",
+      "category": "meta"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
+      "category": "docs"
+    },
+    {
+      "path": "LICENSES/MIT-ivica00-bionz-x-research.txt",
+      "bytes": 1064,
+      "sha256": "f54ae15e31a40fe1436f4259a9fdeeb0657d74b2e10682876bcd774572298d89",
+      "category": "docs"
+    },
+    {
+      "path": "LICENSES/MIT-tinthien7918-sony-a7c-lut-and-menu.txt",
+      "bytes": 1307,
+      "sha256": "3166b43f1e9338692c0ad1582c92f195e19dc98fe3f3f5b3863224c9cf90ed4c",
+      "category": "docs"
+    },
+    {
+      "path": "LICENSES/PolyForm-Noncommercial-1.0.0.txt",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
+      "category": "docs"
+    },
+    {
+      "path": "LICENSES/README.md",
+      "bytes": 1994,
+      "sha256": "e0109f1c286bfef3b44c0b0889885267f85a06d4fc5bfacbfb009a0936397fd0",
+      "category": "docs"
+    },
+    {
+      "path": "LICENSES/upstream-waisiwei-sony-a7c-open-plugin-NOTICE.txt",
+      "bytes": 3286,
+      "sha256": "22722910c84d2711e1ed06e4f9094feb9127ff3d5dd4115ce864e95a3e280fb3",
+      "category": "docs"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 5808,
+      "sha256": "62a6d78394a4379bb10a0fc91f652a1231de889357531c3496b7126a80df8532",
+      "category": "docs"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12459,
+      "sha256": "9667e142cf4a8f35be8940eb1ff5083f86fe7733eaf5b91de9313292d4b86f01",
+      "category": "docs"
+    },
+    {
+      "path": "RELEASE_AUDIT.md",
+      "bytes": 16469,
+      "sha256": "b7c3138f7c4245556a49c6b4220c58e63f58c99840f9804794e4fd4a49dcf46b",
+      "category": "docs"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 5912,
+      "sha256": "02108052e093840b7f6984896f6e83051da68d3df2bf5744147faf5e3ea00544",
+      "category": "docs"
+    },
+    {
+      "path": "VISUAL_SPEC.md",
+      "bytes": 20384,
+      "sha256": "99cf22bacb1ba53d29bdc79e3f82f81ab15a41ad62ce77890edb020f1db9ddfc",
+      "category": "docs"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 1805,
+      "sha256": "bd922723340df4503daefb971aaae4dfed304b0fbc99787fa795c4b3d5201809",
+      "category": "assets"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 11120,
+      "sha256": "6ff1011dedb235eacba12627029f199e8b32b868f21d6d4e4f535a5599784a7d",
+      "category": "docs"
+    },
+    {
+      "path": "docs/BUILD_AND_TEST.md",
+      "bytes": 15645,
+      "sha256": "118813bb3dc10afdb478481ce6f53679740102ce8f1f65bce4c9d3142c6819f1",
+      "category": "docs"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 4943,
+      "sha256": "3eda9d4eadca7707ce95f74cb94a8d39b41cffcfd08941ca3aca18250c594ab8",
+      "category": "docs"
+    },
+    {
+      "path": "docs/EVIDENCE.md",
+      "bytes": 19763,
+      "sha256": "e519e5f2b6aa9d019a0560668e9f4545fad2cf26e7b0b128d87024b1ade79fdd",
+      "category": "docs"
+    },
+    {
+      "path": "docs/EXTENDING.md",
+      "bytes": 10770,
+      "sha256": "b17012d132750f67c2b071ad3eec2d97f5390ebcd8875be644db35ec64a78868",
+      "category": "docs"
+    },
+    {
+      "path": "docs/INSTALL.md",
+      "bytes": 27608,
+      "sha256": "d888e2f5c0a94b275031c652964a455036d154a1bd647f1667357d973b6cb239",
+      "category": "docs"
+    },
+    {
+      "path": "docs/PAGE_ABI_V1.1.md",
+      "bytes": 13220,
+      "sha256": "33c806b3bbcc63ab1362e8abd27b8a64c64507d5fb0c098bfbd5b0e20efc9335",
+      "category": "docs"
+    },
+    {
+      "path": "docs/SAFETY.md",
+      "bytes": 7636,
+      "sha256": "526ddc5430043086548aacc467b9c550f1289d937dc14462ce86547b8a2ecaf9",
+      "category": "docs"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "bytes": 14953,
+      "sha256": "4c7f4ef7b5ccddff926c83abda870510ba89bb5c579302ff68e3ae499d51407c",
+      "category": "docs"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 10184,
+      "sha256": "8c20c7a4eace3e9cfacfdddb3e6ddf6f2b80c4d34db97fabb459d18fe3f6e1ca",
+      "category": "docs"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 7453,
+      "sha256": "6de8070a005c69f987552fcb7b97f8a81b97a2335e2560b8f0d2afbff210745a",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/f1-asset-sha-new.txt",
+      "bytes": 147,
+      "sha256": "ad909d9d5fe41aa7feb7ce9597a85719984302ea50740e7e4c7268908cf7f953",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/f1-asset-sha-old.txt",
+      "bytes": 147,
+      "sha256": "d4b49c2071c474919d76704bdc2e13869d1303e6de627dca27978adecef8d4ba",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/f5-check-smoke.txt",
+      "bytes": 181,
+      "sha256": "9b1da6a1abe3e06d49b9d17441e81d49292e52f6232bbda82db609f860bd2097",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/f5-stock-gate-stop.txt",
+      "bytes": 198,
+      "sha256": "a3b6e9e5bc9e5379681445d3013492cea72a1f0f35db45530f2f5949e8c30b63",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix1-preflight.json",
+      "bytes": 2004,
+      "sha256": "bd53c30b34a4f7212bf88cbf76d93ac097f41661bce3ca7df5e55812cea1c9ec",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix1-qemu-analysis.json",
+      "bytes": 15691,
+      "sha256": "2b038a59a60a6788eb0f9b1b09c3432fc59539d406aa790f2260b2c15b6b39d2",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-builder.diff",
+      "bytes": 1448,
+      "sha256": "3b846360a942c3370d2e3498b18936bbe2b707a762a8925728e77d153bf3e489",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-host-truth-test.log",
+      "bytes": 356,
+      "sha256": "e121d4a6e33adb0d0fb0bb438ca0d9653ae3960b0aa888b43e06a8d6d8903024",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-keys-truth-table-audit.json",
+      "bytes": 7243,
+      "sha256": "863b93a6f1b15fa77a9d38e8ab769253f78b62d013dff47aec455be1937bf4fa",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-mod-audit.json",
+      "bytes": 1665,
+      "sha256": "3d642d7de3c23d33dac6e4a3279fa3db6819fef8e71602e03bbd245536664339",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-other-columns-regression.json",
+      "bytes": 3644,
+      "sha256": "85a01729a0f385456befc21073225a062a219e14769d60dfcc43f1272ddcdb5c",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-public-abi-host-tests.log",
+      "bytes": 3111,
+      "sha256": "d81c92d839d5582eb205a29a9710c9e229a2dc5cf5caa6d6338ae34fd3a6c830",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-public-rebuild.log",
+      "bytes": 11144,
+      "sha256": "2272cac06ca4532385463bc2eb7ef23ff52004d2008e35279d9b788246b02d26",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-qemu-summary.json",
+      "bytes": 1342,
+      "sha256": "b757e17565a8a150e52eb97ee4a52a7f9c1a46874ca974f237ec8cba4144dedb",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-rebuild-and-bundle.json",
+      "bytes": 3354,
+      "sha256": "c48a2d59b69483563d5fd7fc55b8a1d5d8ff6ed340983a7174c8f64dbcfd285f",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-source.diff",
+      "bytes": 4932,
+      "sha256": "e8bd5b2763381a1bb56f8f9bc5f988ccae85e6bc38e552e9b2cee52d8e184f12",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/fix2-truth-table.md",
+      "bytes": 8168,
+      "sha256": "e0667378b387b869357e707fc75ab94ae32f98ef21fd0f9e6bb93332d5530fb8",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/pack-precheck.json",
+      "bytes": 1566,
+      "sha256": "173c43d2c3eb91917e3b72beceb74b387ed60d399b12d28fffd5ce4f5065be40",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-build-ovl24-fix1.log",
+      "bytes": 11237,
+      "sha256": "f0022c05a5e3c87f38c99690889a051176926680285c0474cf6c86558db72507",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-host-legacy-recompiled.txt",
+      "bytes": 1672,
+      "sha256": "3abc7af01bd5368612040749eda53be4fc88369f30431e1837014dd7468d22ce",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-host-mock-a.txt",
+      "bytes": 1206,
+      "sha256": "a1b0bca9a67e73fd2ba10ba3e1da8ccee436d0db1f5c4c531935d4a0167c36a7",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-host-mock-b.txt",
+      "bytes": 1206,
+      "sha256": "7b5092bb8aec87c962059037507c2cd2db67dd25f345ec432b41ed9e4e71f40a",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-host-strict-rejects.txt",
+      "bytes": 321,
+      "sha256": "3059c57e6e6b93c6752558b3e72a57f0a1767d065b166132033e34ae16e94ddf",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/release-host-tests.log",
+      "bytes": 3110,
+      "sha256": "6a0bb18dcb88cb5f28bf7966bf4d4fc3e02fe291dacca5e001b8de827ca63a6b",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/source-fix1.diff",
+      "bytes": 18349,
+      "sha256": "0e75c2a2358c18b9db9487987c5a14e73ae62ecd04037ca1a41837badc2a15be",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/staged-readback-verify.txt",
+      "bytes": 1581,
+      "sha256": "a20845a952ec077342514067289eb37de3b8e3a77d57dd0809f91cab39329fe9",
+      "category": "evidence"
+    },
+    {
+      "path": "evidence/static-audit.json",
+      "bytes": 6504,
+      "sha256": "5ddca6a9827ab9684f50f8854e9b28892c80d365f11cf660a736a833f7d3cc63",
+      "category": "evidence"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 6927,
+      "sha256": "7f9c9563a2a48cb2902a720b1cfccfefdb7d093e0e3cdad270533da2586f6736",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/build/include/gnu/stubs-soft.h",
+      "bytes": 189,
+      "sha256": "95c06d38310f84c41a634c9f106ab3529fc636201525576922fc914e35e45d41",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/build_ovl24_keys_fix2.sh",
+      "bytes": 8790,
+      "sha256": "d2c2faff35661f280b79936299ee01578bead4b1b432c8b58fc4d54b940f6a37",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/overlay5a_api.S",
+      "bytes": 2030,
+      "sha256": "dc986073f0277665e08c318bbaf632974d28ef1f063180ca1fa6055a055d0d78",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/overlay_api.h",
+      "bytes": 3266,
+      "sha256": "2e18227531cecf46217e4bf1fb6cbb7f5877d3c2815a37f4f726e63f2aed8fc2",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/README_OVL21.md",
+      "bytes": 7776,
+      "sha256": "31f041a13d3626a40061e495552dc6ddd2d8ecb0c837e438d1c639bbcedddb2c",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/README_OVL22.md",
+      "bytes": 5503,
+      "sha256": "b9ad914e490a16a453262d4b8fbdde305ab877f3a5cb95e9a2fbff0e6d2a97d8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/a7c2_pack.c",
+      "bytes": 19141,
+      "sha256": "064bb4eee883ac7fa0cd0390c73f29afb31264d3005bc561e86be1805eee76cc",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/a7c2_pack.h",
+      "bytes": 7199,
+      "sha256": "77b12eadf661a85d46b364437b869930850e2eb82408f0438abe0e2c1b30dc7f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_data.h",
+      "bytes": 16330,
+      "sha256": "932882f774923e8a992196cf4ba427d32f6a8a7352ae55a6068f948a1faabe53",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_data_fullmenu.c",
+      "bytes": 20583,
+      "sha256": "9f7792088f38d7a1a1d34a2ad50c8610f6b89df93fa745a5a235773d8411ae94",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_data_fullmenu.h",
+      "bytes": 2213,
+      "sha256": "7896a9ccb1d238963625953ec1ad4553c9c78e0d907a6fc71f006443759ca988",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_grid.h",
+      "bytes": 1616,
+      "sha256": "8868e49ac28859a837bbbf12d3fca838b600247c6c92ebbe98f15d1f8ccdae44",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_grid_data.c",
+      "bytes": 4259,
+      "sha256": "8e419daef41ae9905b8deb4534c0d6fdfb2d7e0c1ec4e9bbfd36555129703836",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_image.h",
+      "bytes": 1166,
+      "sha256": "f3c754728c6c5eaa93bc7ab283f9283b83a6db1f1cd9ef30a3ffb8934a59d113",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_image_data.c",
+      "bytes": 29736,
+      "sha256": "2cd7d6aefad65f1a80d9fd826c4db68f5df5e1f14292379c71388b42717fb887",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_image_sizes.h",
+      "bytes": 318,
+      "sha256": "3718ea109388def311b03cbea2be9dc9f4c52a100b7b69e396553d4a512f0372",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_image_types.h",
+      "bytes": 1741,
+      "sha256": "6b1a7071c4d142c3b0f1f8fbf716cc41b14f2d552ed64120ab1239637c177e38",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_model.c",
+      "bytes": 34535,
+      "sha256": "6ace54604da6de021805ae3bc194f51c46e04916700f35d2fc5026cf6584a9e8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/menu_types.h",
+      "bytes": 9277,
+      "sha256": "54ddbd008cef2c4d8d6200b1e6b638b9c2b49a0a3963efb0cef46d615c1321f3",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/mod_support.c",
+      "bytes": 3346,
+      "sha256": "10f1a938b339e2a6ccc4c1aeaadc8285607e3d161709c50f1816575020bc06e5",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/overlay13_api.S",
+      "bytes": 1690,
+      "sha256": "856cf157c14bb23cd2f8adcd3f9bc33f4b588a654069e1713a053f9e993c42dd",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/overlay13_widget_api.S",
+      "bytes": 881,
+      "sha256": "c14733a2e0e6d816439a2b0f0708eb14bf017b968dbb96cd26edda42e74f1478",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/overlay_widget.h",
+      "bytes": 4071,
+      "sha256": "05c7916520f9296c9e5c6712fcbb1549ae0ebdcbe0bed72a6a482245bcaf1ae5",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/overlay_widget_fullmenu.c",
+      "bytes": 104189,
+      "sha256": "86b6305bb5699537988100bb6da7c289d19a8f7fee1ddb3ff869dc872281f11b",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/overlay_widget_fullmenu.h",
+      "bytes": 6014,
+      "sha256": "10167e8443385ce1b73d0919587e93658ec7ce512bacf51857e068a4cae0bbe8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_bss.h",
+      "bytes": 2506,
+      "sha256": "37663f26b208b341458b8b7553a6c34d6969f1d7628456bf6b204d6b619bd542",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_fullmenu.h",
+      "bytes": 3018,
+      "sha256": "75ec4b3715bd473d4395c8718d6fb27230ed7ff5beda093c6c711d16b953d733",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_fullmenu_mod.c",
+      "bytes": 46705,
+      "sha256": "cfd8c4badcece4b8dec37c3a456d9ccd7ee4e523c674fc542fa515e36f162800",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15b_badge_style.h",
+      "bytes": 2304,
+      "sha256": "fa3bf9f21a8e743f1ab408bf9a3e42931fbe84fc5cf7e2a23534de58efaf48cf",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15i_row_icons.c",
+      "bytes": 15063,
+      "sha256": "596f911bcee758f42b24e069f2f9a7bf093f3dabf17248608c9d0be7c7d62531",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15i_row_icons.h",
+      "bytes": 674,
+      "sha256": "74db68e43e431231d3a4a99ab2a257ca84757f2dbdea95cd8628b3f336b37d8c",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_api.S",
+      "bytes": 3516,
+      "sha256": "7b015c050f4241ccc95096afb1e55af98c4b43ca5835f0f8269eefe278a49452",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_api.h",
+      "bytes": 4443,
+      "sha256": "fe01a1d5888105441e17e0d56fb43feb0d2a6b4fab152bb070cf14d4740413a0",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_file.c",
+      "bytes": 3272,
+      "sha256": "2c6e4e66ea9dc6c5bd6b2465918921ede8ea169527af138c3fabbacb276d9b51",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_file.h",
+      "bytes": 588,
+      "sha256": "b8a58484ad5319c517ee0be42d655c7d9cf26874f876a3fd2760d129d6ef081c",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_sha256.c",
+      "bytes": 4173,
+      "sha256": "b49fb712931e82ed2553403c62a5f377995057c7f8d32cced241cb51490662ae",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl18_sha256.h",
+      "bytes": 433,
+      "sha256": "97122d9f3f18e1979ba2f14212d911a40fc31898e6621c4ccfa83cc0f0f82311",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl21_native.c",
+      "bytes": 28894,
+      "sha256": "53ad0205c3e120eeafd7a404fedc50ef2a9148442324f825ead9f615ef64af77",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl21_native.h",
+      "bytes": 2217,
+      "sha256": "44f0736c0c6673a87415bbcdc46cd1e4442421c463a5f7e2ca239937d72c1fa1",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_backend.c",
+      "bytes": 53949,
+      "sha256": "97c9d8f26fed003a45135241c27d16eeb90b96d47bf33173a5da2005b995dfc0",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_backend.h",
+      "bytes": 512,
+      "sha256": "e5fa1a15c4394e111305cf85a9b7ca4eac4ea847dc836d6d7fba982ee9912585",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_bridge.c",
+      "bytes": 39554,
+      "sha256": "53b9f89391ff78109c067a2b0dd663ab99cc703ad104756429b0a95ade602f8d",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_bridge.h",
+      "bytes": 1198,
+      "sha256": "8234158f65ad0a18e91a750ef1f159d8ee3fa1b36178f69505b47642f65eef2c",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_page_host.c",
+      "bytes": 605,
+      "sha256": "5e34f40861e669380b4b85c932f8d8b707e4563aef5a7d7bb2787b3e3e3a777d",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_page_util.h",
+      "bytes": 1817,
+      "sha256": "6f8d765696a3053ea95f93bd5210f84163e17d34edad79e169194fa931d6e31d",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_pages.c",
+      "bytes": 3975,
+      "sha256": "475eecc707b78d41300cffacb2310fbebbee8cf09490af508d7bbec4f61f2e64",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_pages.h",
+      "bytes": 820,
+      "sha256": "0e7ff91d318c76683f20e3b3e93e4b014319730914f97c7b25bcd319831a72c1",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl22_state.h",
+      "bytes": 7215,
+      "sha256": "6201d928e15253efb7cae1f600130a686b15f2e6f23df9bfac4f17e4fe54707e",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl24_text_api.S",
+      "bytes": 1249,
+      "sha256": "2e116dcc730e24a2d1a74afafc08fd32d33dd238188b4c9fcd092ba6a2a01a75",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl5_trace.c",
+      "bytes": 3967,
+      "sha256": "2208d417f0270d0fc968cb980643a007909bc6ad94ecfeb94d9baaa421fff1d6",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_adjust.c",
+      "bytes": 5632,
+      "sha256": "c4f93142ecd1e28afd57afb3d3a9317615ffec9cf23a351ce59f9fce68f147b7",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_custom_list.c",
+      "bytes": 5344,
+      "sha256": "a337d2d29d212bacc98d466b5166f39c1743634f71c4a4eddba6587d3b5e5cc8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_dialog.c",
+      "bytes": 4411,
+      "sha256": "db08026e88c8558f9e8c62ba000840bc01439e766fdbda4fd0984feecadace87",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_grid.c",
+      "bytes": 1842,
+      "sha256": "ba8d24a0510eb4ca33971a526933b91fa7ea8574c4fa097698afdfac5c3ee6c5",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_list.c",
+      "bytes": 1997,
+      "sha256": "e5906b2e44563594a083c487b67f428078ff502c17192eed72037de1005889dd",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_demo_progress.c",
+      "bytes": 7268,
+      "sha256": "88fa7593ccd756b92a3793d13a576dfa98f9b2666e3af444dd96dd92c2b0e8dc",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/page_mymenu.c",
+      "bytes": 1410,
+      "sha256": "25e058207d2138c8d2a10360f45096eb9c8a97460734b9e84c5c6bf88d804523",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl24-keys-fix2/string.h",
+      "bytes": 350,
+      "sha256": "0ba1e4a75d07ff3fe4c1a5badf2980340aeb970ff0b06a81e586c7e0e445f375",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl5_trace.h",
+      "bytes": 886,
+      "sha256": "db171e539515abcc7ccf0feacbe23ab9b672d685167edb2771e5f920f3ea24f1",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/ovl5d_api.h",
+      "bytes": 5101,
+      "sha256": "bce375e38d8d176f1f2af4768f79a61af010f4d5c7c2b78152e854093925df54",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/README.md",
+      "bytes": 7697,
+      "sha256": "41f983149a267cc91c7ed231fbbf81db1852bac983e179b3146499bd2318daf5",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi.h",
+      "bytes": 7433,
+      "sha256": "783fe5c25b336bacf1df5a7bb1ecdb8fec7f9a3286d0eeadbb1820789aa0078f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_layout.h",
+      "bytes": 2598,
+      "sha256": "22104a8d13c4bb946257ad68f0bc64dc9d7efd639c15c13c4dcb4682ec6d6864",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_limits.h",
+      "bytes": 1998,
+      "sha256": "e2c3b543841631a42daf36bfbbb67b03cbdf61f3e8b74a80c7fc3c67ee6df19a",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_page.h",
+      "bytes": 12069,
+      "sha256": "1ffb822776b0ed6208f0afba1d91db6f5900b2cdc6c2b4180169420aa2616ddb",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_services.h",
+      "bytes": 7339,
+      "sha256": "89a967b9c924f2bf894494a59d2d832850d31cfb540a128dd6054723942e2c35",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_status.h",
+      "bytes": 1841,
+      "sha256": "16d414434945db0620e4b15a5c1a32d3893596c0649961dcb02c05bcc2ecddaf",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/abi/page_abi_version.h",
+      "bytes": 3205,
+      "sha256": "13fae9f51f7b7f646dd41ffaee71b2c6a807132a66d535281cfd1e15c69b52e0",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_arena.c",
+      "bytes": 2653,
+      "sha256": "83e19dfcf1cccaba7baa303947ee90efbb8f2f63c6957e2a2878ce797cc230c0",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_arena.h",
+      "bytes": 1528,
+      "sha256": "df8c037f318448c210635d3c2ee866430a16796fc8a119ce3d449f3dc8473266",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_backend.h",
+      "bytes": 2144,
+      "sha256": "e016867cb32f5d1344e03f2cb149d538e3e01db87e7e58f2a90a26b52041c134",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_core.c",
+      "bytes": 90969,
+      "sha256": "a82d40c911929f0d158544bcdb2046f8151e01a4b894663845851a1587045bc7",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_core.h",
+      "bytes": 9124,
+      "sha256": "1b8c8df68093062c0300738f21cc104fd1983cf666387e0b17929f1aa886ceff",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_host_policy.h",
+      "bytes": 1993,
+      "sha256": "79cb968867d5f033223f55022f6267666b7285f74bf1e491d967529b1b952707",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_legacy_v1_0.c",
+      "bytes": 11156,
+      "sha256": "fd03c57292e1c9a4344d59cecd71ef20456211bd15112147d45d1192511e35aa",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_legacy_v1_0.h",
+      "bytes": 790,
+      "sha256": "04d4d2035fd57d81f037b19c7f5afdc6087e0418b1cd6252538a0a4d8b83b540",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_registry.c",
+      "bytes": 42231,
+      "sha256": "1a634bc388ca9044f60c7d5994478bd0db8971dda3270bdbb4d51f4d54ed6691",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_registry.h",
+      "bytes": 6439,
+      "sha256": "83f48dbd57b00e392eb9aae2d93b799742c5017c9677a5eb58cd9cb6e1233ba2",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_resource.c",
+      "bytes": 1282,
+      "sha256": "eb6c38ea140cacb72329742bda42c9a0fb53aeb980a456428f17dcbfcf98a79f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_resource.h",
+      "bytes": 1222,
+      "sha256": "2c6395b5e4fee32558da92dce512f8913482063ea4d72c52b407c60566c2eb8d",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_sha256.c",
+      "bytes": 5015,
+      "sha256": "7075420c24cb60f480111d6f39b49896a140646310c0058909558976ea54de55",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/src/page_abi/host/page_sha256.h",
+      "bytes": 262,
+      "sha256": "d208117f32d7d5b0750104aca3423c8e312fdbc27229983c732f9fc7b4735b5b",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/keys_fix2/run_host_truth_test.sh",
+      "bytes": 1825,
+      "sha256": "27a6919a80de4a220fb3cc2bcfa283390f412cf45a89321d4a22d44a6fcb3af8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/keys_fix2/test_keys_truth_table_host.c",
+      "bytes": 6298,
+      "sha256": "702aee9debdc12264c5506c5d701806419cafae58a62ee48a076bd9b34f7d548",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_adjust_page.c",
+      "bytes": 10168,
+      "sha256": "3035fd10d7e9ca03d17f7adf5e1b8c5ea3730f68a5ebd7b0554e722fce5bcdac",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_custom_toggle.c",
+      "bytes": 10001,
+      "sha256": "f69c0ebb331a22940f8931cb0931bd055f0935cc988da0a8080dba03bc64b3a8",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_fixtures.h",
+      "bytes": 3366,
+      "sha256": "e868051e8e85394dc93b3cb5f318225647cb43ea93671a729f746aabc31c4a86",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_option_dialog.c",
+      "bytes": 11231,
+      "sha256": "1f1fedc6223aae8dbc47094d81e2bc27636cf37c2f93c848a1a7b1507c53a0cd",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_progress.c",
+      "bytes": 13688,
+      "sha256": "d90a1bb4592ec521eacc4788577ad18055ca1ecf733c3f3c9fd514c688770288",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_rows_strict.c",
+      "bytes": 10428,
+      "sha256": "77c6e681cac6624770b4847a87a8865fa456f12b4cd96b560d44dd4f48c753e5",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_standard_grid.c",
+      "bytes": 1914,
+      "sha256": "2f6984f5be1c8ecda3cccaaa36454691eb72858a9bdc8d7c1957b98dc0c56b81",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_demo_standard_list.c",
+      "bytes": 1897,
+      "sha256": "9308fd9d842e57d295c9b89e0012f57f2c5ba62613d7b3bc86a26b3199223df6",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/fixtures/page_registry_demo.c",
+      "bytes": 1915,
+      "sha256": "db2c630e7db8e29006169a0cd030c36298282589325fd2105c6a74c4b847a097",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi.h",
+      "bytes": 6179,
+      "sha256": "6a024a63824b4d57cc195075b01b6a246c5c36ba7819e01158a82317975db617",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi_limits.h",
+      "bytes": 1998,
+      "sha256": "e2c3b543841631a42daf36bfbbb67b03cbdf61f3e8b74a80c7fc3c67ee6df19a",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi_page.h",
+      "bytes": 8411,
+      "sha256": "2543b6fbb241b5a4aa6fa6db1660718793f6a0cd0d75e0e9d0dbc5d79309c557",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi_services.h",
+      "bytes": 5845,
+      "sha256": "7610a8493b5ad00e691122fb5e7a4895a53fe109afe80cfff6fbd246a5327923",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi_status.h",
+      "bytes": 976,
+      "sha256": "137fdace7f087e27f74035c65caa8b5b30cf65caebdf9890a2503f56b71b780f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/headers/page_abi_version.h",
+      "bytes": 2655,
+      "sha256": "e0402444cb453d4427fa779673c71e5c150def5dab88119897a65c54d3d9300f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/legacy_trace_baseline_a.txt",
+      "bytes": 1603,
+      "sha256": "5422197f31a9e78d15f6f7779b25cd32ccbf0e3500d1870e5e81c7c3fe238825",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/frozen_v1_0/object_meta.txt",
+      "bytes": 1194,
+      "sha256": "60941704547dda8aaf8ff4e708e5c65dc2fd3a33535ec45badc97e7891b0c346",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/mocks/mock_platform.c",
+      "bytes": 6517,
+      "sha256": "caec5c53b9dadf896aca042c799430a47d66228e4104a1c46a3dbcc5c553e783",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/mocks/mock_platform.h",
+      "bytes": 857,
+      "sha256": "324e47b5c383e3452aaa8fca01236f2e61b01e33c64ec5e4c1412adee612e7f4",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/mocks/mock_render.h",
+      "bytes": 3176,
+      "sha256": "1aa4f690f575621c6bd0accd8bd224c44ec73c0ae1ee37111bda55d38a1a24a2",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/mocks/mock_render_a.c",
+      "bytes": 7469,
+      "sha256": "baa03544f6f5a1d3347f371d9ce0a77a84192cde3463e1116beca1a2fd0e4863",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/mocks/mock_render_b.c",
+      "bytes": 9983,
+      "sha256": "afdd4a052320142717b6182137828ddf859933f78ed85e4f3376016f2af53c1e",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/run_host_tests.sh",
+      "bytes": 10963,
+      "sha256": "e6abf6c588294d84207d13214950499865d1f06f6cea9e6cd61eaec31a232d88",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/strict_rejects/legacy_v11_compat.h",
+      "bytes": 677,
+      "sha256": "c4e5837d37911f69f2cfd17d30cef3609e1a3a7d7de1293e5a7159dc676a7b5f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/test_old_binary_objects.c",
+      "bytes": 4315,
+      "sha256": "6d1217f8b9de0f7e719e1c29081314130abc30eb0eba1ac531ec4de36efb3f41",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/test_page_abi_host.c",
+      "bytes": 119003,
+      "sha256": "da71c4b0f82bc66c26116064a3592022357042f519762cd7f75eb7c2700aeef0",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tests/page_abi/test_strict_rejects_legacy_style.c",
+      "bytes": 6554,
+      "sha256": "68e370ead7ab9466d43fda644491d72861b4503a693de09a19b2ca106feaf8c2",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tools/ovl24/layout_budget.py",
+      "bytes": 1308,
+      "sha256": "f1f9d75217ee47465b0f94328fe805c93b5e838b3b183dfa6edf0c134d4d1fd6",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tools/ovl24/ovl24_layout_from_elf.py",
+      "bytes": 2892,
+      "sha256": "6c2dbf3dea3ae38e709f5e2a348d03aa6a6faecbeff17ef39d6451dea239fc13",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/tools/ovl24/verify_ovl24_mod.py",
+      "bytes": 9674,
+      "sha256": "20ebbf0160171e840130a24a832a5f6b1ce9e4dedac51809e4d152a7f46d910f",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/NOTICE",
+      "bytes": 2262,
+      "sha256": "46c090a1c7c2e1940e9f91c6f5b1014bb495b3d9b0d13d7431784096a4b73601",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/mod_v2.ld",
+      "bytes": 647,
+      "sha256": "36cdcee152588c11dcc90ee78de700339e5ac12226cb152388d09cd32db183f7",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/pack_smod.py",
+      "bytes": 15589,
+      "sha256": "6708e8bc7a7fee5c18778c33ed6a7666616216917da4b97175025ef27bb3a875",
+      "category": "source"
+    },
+    {
+      "path": "source/a7c-menu-overlay/work/sony-a7c-lut-and-menu/fw202_src/mlv2/reference_layout_a7c203.txt",
+      "bytes": 190,
+      "sha256": "83c1bd3d6f135aa757b9ab9b136cf9d7f79c1dc5fa11f76ef5c54321aa7d5b51",
+      "category": "source"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 1899,
+      "sha256": "d411a996a2601227f2779aa306dd7610641b28c374c29214515821d794a0eba0",
+      "category": "tools"
+    },
+    {
+      "path": "tools/check_pack_update.py",
+      "bytes": 5921,
+      "sha256": "b68f17d21a495e09bc7d625480df6461c82412d742c9e756708fb01c74cfa41a",
+      "category": "tools"
+    },
+    {
+      "path": "tools/gen_badge_digits.py",
+      "bytes": 5396,
+      "sha256": "2b2f648cd5d2eaad70d14570772725abdf7fb40c218719db06325af23b733454",
+      "category": "tools"
+    },
+    {
+      "path": "tools/gen_rail_masks.py",
+      "bytes": 14223,
+      "sha256": "f4a75135dc9119bb642a728c4d227f9e0a4abf7b4795151ee128af6cf6b753eb",
+      "category": "tools"
+    },
+    {
+      "path": "tools/verify_release.py",
+      "bytes": 24136,
+      "sha256": "4a4d4ed4007dead612100943a59c894d3a7270628cd1f5efc0821172000449ff",
+      "category": "tools"
+    }
+  ]
+}

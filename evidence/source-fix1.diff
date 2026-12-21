@@ -1,0 +1,370 @@
+--- a/src/ovl24-parent-context/ovl22_bridge.c
++++ b/src/ovl24-parent-context-fix1/ovl22_bridge.c
+@@ -792,14 +792,28 @@
+     return 0;
+ }
+ 
+-/* ---------------- action routing ------------------------------------------ */
++/* ---------------- action routing ------------------------------------------
++ * OVL24-fix1 hardware key correction, scoped to MyMenu modular pages only.
++ *
++ * The inherited OVL15 event mapper labels the two physical keys backwards:
++ * viewUnified2's hardware remap table has KEY_TACT_RIGHT(0x1af)->0x15010070
++ * (press 0x15010072) and KEY_TACT_LEFT(0x15)->0x15010080 (press 0x15010082),
++ * while ovl15_fullmenu_mod.c maps press 0x15010072 to ACT_LEFT and
++ * 0x15010082 to ACT_RIGHT.  QEMU's observer historically inherited the same
++ * swapped naming, which is why the old tests passed.  We intentionally do
++ * NOT change the global event->action mapper or menu_apply(): original
++ * factory columns/pages consume those legacy ACT_* values unchanged.  Only
++ * this bridge re-decodes the two directions for the modular page state
++ * machine, and the gateway accepts physical RIGHT (legacy ACT_LEFT). */
+ static page_input_t map_action(const menu_action_t *act, uint32_t *src)
+ {
+     switch (act->type) {
+     case ACT_UP:       *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_UP;
+     case ACT_DOWN:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_DOWN;
+-    case ACT_LEFT:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_LEFT;
+-    case ACT_RIGHT:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_RIGHT;
++    /* inherited ACT_LEFT comes from press 0x72 = physical RIGHT */
++    case ACT_LEFT:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_RIGHT;
++    /* inherited ACT_RIGHT comes from press 0x82 = physical LEFT */
++    case ACT_RIGHT:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_LEFT;
+     case ACT_ENTER:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_CONFIRM;
+     case ACT_BACK:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_BACK;
+     case ACT_WHEEL_CW: *src = PAGE_INPUT_SOURCE_WHEEL; return PAGE_INPUT_DOWN;
+@@ -894,7 +908,10 @@
+ 
+     if (!rt->page_active) {
+         if (!rt->registry_ok || !rt->mymenu_patched || !rt->st) return 0;
+-        if (act->type != ACT_ENTER && act->type != ACT_RIGHT) return 0;
++        /* Physical RIGHT is legacy ACT_LEFT (see map_action comment above).
++         * Enter the modular hub on RIGHT only; other factory rows never
++         * reach this branch and keep their original menu_apply mapping. */
++        if (act->type != ACT_ENTER && act->type != ACT_LEFT) return 0;
+         if (rt->st->category == 0 && rt->st->subtab == 1 && rt->st->depth == 0 &&
+             rt->st->expand == EXPAND_LIST && rt->st->focus == FOCUS_LIST &&
+             rt->st->cursor == rt->orig_count) {
+@@ -958,4 +975,4 @@
+         }
+     }
+     return 1;
+-}+}
+--- a/src/ovl24-parent-context/overlay_widget_fullmenu.c
++++ b/src/ovl24-parent-context-fix1/overlay_widget_fullmenu.c
+@@ -22,6 +22,8 @@
+ #include "ovl15_bss.h"
+ #include "ovl15_icon_masks.h"
+ #include "ovl15b_badge_style.h"
++#include "ovl24_badge_digit_rects.h"
++#include "ovl18_file.h"
+ #include "menu_grid.h"
+ #include "ovl15i_row_icons.h"
+ #include "ovl5_trace.h"
+@@ -182,9 +184,17 @@
+     P_GRID_HLINE0 = P_GRID_SEL + 1,         /* 4 horizontal #444444 rules */
+     P_GRID_VLINE0 = P_GRID_HLINE0 + 4,      /* 15 vertical rules */
+     P_GRID_ICON0 = P_GRID_VLINE0 + 15,      /* 20 * 3 grid icon prims */
+-    P_COUNT = P_GRID_ICON0 + 20 * 3
++    P_LEGACY_COUNT = P_GRID_ICON0 + 20 * 3, /* 206: backend's fixed ceiling */
++    /* OVL24-fix1: font-free numeric badges.  Seven dedicated rows of
++     * maximal horizontal rectangles reproduce the official 27x27 badge
++     * digit cores (1..7) through the existing native GEN_Panel vector path.
++     * These slots live above the legacy 206-panel pool, so OVL22's backend
++     * allocator (BE_PANEL_COUNT=206) can never overwrite them. */
++    P_BADGE_DIGIT0 = P_LEGACY_COUNT,
++    P_COUNT = P_BADGE_DIGIT0 + OVL24_BADGE_DIGIT_MAX * OVL24_BADGE_DIGIT_SLOTS
+ };
+-_Static_assert(P_COUNT == 206 && P_COUNT == OVW_FM_PANEL_COUNT, "panel pool count");
++_Static_assert(P_LEGACY_COUNT == 206, "legacy panel pool count");
++_Static_assert(P_COUNT == 325 && P_COUNT == OVW_FM_PANEL_COUNT, "panel pool count");
+ #define FM_SIDE_X       3          /* (8x48 cell - 54px glyph) / 2 */
+ #define FM_SIDE_PRIMS 1
+ #define FM_GRID_PRIMS 3
+@@ -192,7 +202,7 @@
+ /* Label pool: 80 native GEN_Label objects (65 existing + 8 rail icons + 7 row icons). */
+ enum {
+     L_CRUMB = 0, L_PAGE,
+-    L_TABNUM0 = 2,        /* 7 numeric tabs badges              -> 9  */
++    L_TABNUM0 = 2,        /* 7 numeric badge labels (PUA on custom font only) */
+     L_TABTXT0 = 9,        /* 7 full tab names (LIST: 1-cp rail)-> 16 */
+     L_ROW0 = 16,          /* 7 row names                        -> 23 */
+     L_VAL0 = 23,          /* 7 row values                       -> 30 */
+@@ -372,6 +382,7 @@
+     unsigned char row_icon_dim_last[FM_VISIBLE_ROWS];
+     int rail_class_last;       /* -1 init; else category | focus-ring bit */
+     int native_rail;           /* OVL21: native composite images own rail cells */
++    int badge_glyph_mode;      /* fix1: 0 unknown, 1 custom PUA, 2 vector fallback */
+     int rail_static_updates;   /* init + class-switch updates (never per frame) */
+     int bottom_static_inits;   /* bottom-bar static glyphs styled once */
+     uint32_t refresh_count;
+@@ -945,8 +956,7 @@
+     fm_set_label_text(idx, "");
+ }
+ 
+-/* OVL15B: UTF-8 encode one PUA codepoint (rail glyphs and official digit
+- * glyphs are both addressed through FONT_ICONS PUA). */
++/* Original OVL15B PUA encoder, retained for the custom-font path only. */
+ static void fm_enc_pua(char *u, uint32_t cp)
+ {
+     u[0] = (char)(0xE0u | ((cp >> 12) & 0x0Fu));
+@@ -988,12 +998,73 @@
+     fm_hide_panel(P_TAB0 + i);
+     fm_hide_panel(P_TABEDGE0 + 2 * i);
+     fm_hide_panel(P_TABEDGE0 + 2 * i + 1);
+-}
+-
+-/* OVL15B: official digit glyph label for tab row i (1-based page number v).
+- * All digits share one origin and scale; official per-digit bearings are in
+- * the vector outlines, so no guessed-advance centring is applied. */
+-static void fm_draw_tab_badge_digit(int i, int ry, int active, int cat, unsigned v)
++    if (i >= 0 && i < OVL24_BADGE_DIGIT_MAX) {
++        unsigned k;
++        for (k = 0u; k < OVL24_BADGE_DIGIT_SLOTS; ++k)
++            fm_hide_panel(P_BADGE_DIGIT0 + i * OVL24_BADGE_DIGIT_SLOTS + (int)k);
++    }
++}
++
++/* OVL24-fix1: same badge geometry/label path, two glyph sources.
++ * The original PUA digit path stays in effect whenever the exact custom icon
++ * font (A7C2MenuIcons.ttf merged digits, 20048 B, sha256 0dac3e41...dd1173)
++ * is present in a FONT_ICONS slot.  On real hardware the official
++ * Sony_DI_Icons.ttf (619664 B, sha256 97281a24...ac096) has no PUA digit
++ * glyphs; only then are the same 27x27 numeric glyph cores drawn through the
++ * existing native GEN_Panel vector path.  No font registration/modification,
++ * relayout, scaling, or non-digit asset change is involved.  The read-only
++ * custom-font probe runs once and only hashes a file whose size equals the
++ * known custom font; any other/missing font uses the vector fallback. */
++static int fm_badge_custom_font_probe(void)
++{
++    static const unsigned char k_custom_sha[32] = {
++        0x0d,0xac,0x3e,0x41,0x94,0xe2,0x23,0x60,
++        0x40,0x4d,0xe4,0x69,0x26,0x53,0x39,0x40,
++        0x62,0x91,0xbd,0x54,0x21,0x7b,0x28,0x54,
++        0x3b,0xa9,0x68,0x7c,0x12,0xdd,0x11,0x73
++    };
++    ovl18_file f;
++    unsigned char sha[32];
++    unsigned i;
++    int match;
++    if (ovl18_file_open(&f, "/usr/share/app/Sony_DI_Icons.ttf") != 0) {
++        if (ovl18_file_open(&f, "/tmp/images/Sony_DI_Icons.ttf") != 0) return 0;
++    }
++    match = 0;
++    if (f.size == 20048u && ovl18_sha256_pack(&f, sha) == 0) {
++        match = 1;
++        for (i = 0u; i < 32u; ++i) {
++            if (sha[i] != k_custom_sha[i]) { match = 0; break; }
++        }
++    }
++    ovl18_file_close(&f);
++    return match;
++}
++
++static int fm_badge_glyph_mode(void)
++{
++    struct fm_widget_state *m = fm_state();
++    if (m->badge_glyph_mode == 0) {
++        m->badge_glyph_mode = fm_badge_custom_font_probe() ? 1 : 2;
++        ovl21_log("OVL24F1_GLYPH", "mode", (uint32_t)m->badge_glyph_mode,
++                  "custom_pua", (uint32_t)(m->badge_glyph_mode == 1),
++                  "vector", (uint32_t)(m->badge_glyph_mode == 2),
++                  "probe", 1u);
++    }
++    return m->badge_glyph_mode;
++}
++
++static void fm_hide_badge_vector(int i)
++{
++    unsigned k;
++    if (i < 0 || i >= OVL24_BADGE_DIGIT_MAX) return;
++    for (k = 0u; k < OVL24_BADGE_DIGIT_SLOTS; ++k)
++        fm_hide_panel(P_BADGE_DIGIT0 + i * OVL24_BADGE_DIGIT_SLOTS + (int)k);
++}
++
++/* OVL15B original PUA path, used unchanged when the custom font is detected. */
++static void fm_draw_tab_badge_digit_pua(int i, int ry, int active, int cat,
++                                        unsigned v)
+ {
+     struct fm_widget_state *m = fm_state();
+     const struct ovl15b_badge_style *st =
+@@ -1001,6 +1072,7 @@
+     char u[4];
+     unsigned char tint[4];
+     unsigned t;
++    fm_hide_badge_vector(i);
+     fm_enc_pua(u, OVL15B_BADGE_PUA_BASE + (v <= 9u ? v : 0u));
+     fm_place_label(L_TABNUM0 + i,
+                    OVL15B_BADGE_X + FM_TABNUM_LX,
+@@ -1008,15 +1080,57 @@
+                    FM_TABNUM_LW, FM_TABNUM_LH);
+     fm_set_label_text(L_TABNUM0 + i, u);
+     fm_scale_label_xy(L_TABNUM0 + i, FM_TABNUM_SX, FM_TABNUM_SY);
+-    /* Official inactive digits are #444444.  Main's idle badge fill is
+-     * also #444444, so Main uses the per-style #888888 inactive ink
+-     * (fg_idle_tint=153) to keep normal-state digits visible. */
+     t = active ? (st->fg_active_black ? OVL15B_TINT_ACTIVE_BLACK
+                                       : OVL15B_TINT_ACTIVE_WHITE)
+                : st->fg_idle_tint;
+     tint[0] = tint[1] = tint[2] = (unsigned char)t;
+     tint[3] = 255u;
+     fm_tint_label(L_TABNUM0 + i, tint);
++}
++
++/* OVL24-fix1 fallback only (official font / no custom PUA): numeric glyph
++ * drawn from native vector rectangles at the frozen official badge origin,
++ * official coverage>=0.5 shape and official foreground colours. */
++static void fm_draw_tab_badge_digit_vector(int i, int ry, int active, int cat,
++                                           unsigned v)
++{
++    const struct ovl15b_badge_style *st =
++        &G_OVL15B_BADGE_STYLE[(cat >= 0 && cat < 8) ? cat : 0];
++    uint32_t fg;
++    unsigned k;
++    int base;
++    fm_hide_label(L_TABNUM0 + i);
++    base = P_BADGE_DIGIT0 + i * OVL24_BADGE_DIGIT_SLOTS;
++    /* Direct RGB equivalent of the measured official text colours:
++     * active #DDDDDD (black on Main's white badge); idle #444444, with
++     * #888888 on Main because its idle badge fill is also #444444. */
++    fg = active ? (st->fg_active_black ? 0x000000u : 0xDDDDDDu)
++                : ((st->fg_idle_tint == OVL15B_TINT_IDLE_MAIN) ? 0x888888u
++                                                                 : 0x444444u);
++    for (k = 0u; k < OVL24_BADGE_DIGIT_SLOTS; ++k) {
++        const struct ovl24_badge_rect *r =
++            (v >= 1u && v <= OVL24_BADGE_DIGIT_MAX)
++                ? &G_OVL24_BADGE_DIGIT_RECTS[v - 1u][k]
++                : (const struct ovl24_badge_rect *)0;
++        int pidx = base + (int)k;
++        if (!r || r->w == 0u || r->h == 0u) {
++            fm_hide_panel(pidx);
++            continue;
++        }
++        fm_style_panel(pidx,
++                       OVL15B_BADGE_X + (int)r->x,
++                       ry + OVL15B_BADGE_YOFF + (int)r->y,
++                       (int)r->w, (int)r->h, fg, 0u, 0.0f);
++    }
++}
++
++static void fm_draw_tab_badge_digit(int i, int ry, int active, int cat, unsigned v)
++{
++    if (i < 0 || i >= OVL24_BADGE_DIGIT_MAX) return;
++    if (fm_badge_glyph_mode() == 1)
++        fm_draw_tab_badge_digit_pua(i, ry, active, cat, v);
++    else
++        fm_draw_tab_badge_digit_vector(i, ry, active, cat, v);
+ }
+ 
+ static int fm_make_panel(int idx)
+@@ -2326,7 +2440,7 @@
+  * Reserved widget slots (the ABI backend allocator never emits them):
+  *   panels 0..6 (P_BG/P_TOP/P_LISTBG/P_SUBBG/P_DIVIDER/P_TABFOCUS/P_BOTTOM),
+  *           P_TAB0..6(15..21) and P_TABEDGE0..13(22..35)
+- *   labels 2..15 (L_TABNUM0..6 icon-font digits, L_TABTXT0..6 CJK short labels)
++ *   labels 2..15 (L_TABNUM0..6 reserved empty, L_TABTXT0..6 CJK short labels)
+  * ===================================================================== */
+ 
+ void ovw_fullmenu_bridge_parent_tabs(const menu_state_t *s, int visible)
+@@ -2388,6 +2502,7 @@
+     for (i = 0; i < P_COUNT; ++i) {
+         if (i <= P_BOTTOM) continue;
+         if (i >= P_TAB0 && i < P_TABEDGE0 + 14) continue;
++        if (i >= P_BADGE_DIGIT0 && i < P_COUNT) continue;
+         fm_hide_panel(i);
+     }
+     for (i = 0; i < L_COUNT; ++i) {
+--- a/src/ovl24-parent-context/overlay_widget_fullmenu.h
++++ b/src/ovl24-parent-context-fix1/overlay_widget_fullmenu.h
+@@ -18,7 +18,8 @@
+ #include "menu_types.h"
+ #include "overlay_widget.h"   /* ovw_api_t */
+ 
+-#define OVW_FM_PANEL_COUNT 206
++/* OVL24-fix1: 206 legacy panels + 7 rows * 17 vector-digit rectangles. */
++#define OVW_FM_PANEL_COUNT 325
+ #define OVW_FM_LABEL_COUNT 80
+ 
+ #define OVW_FM_OK             0
+--- a/build_ovl24_parent_context.sh
++++ b/build_ovl24_parent_context_fix1.sh
+@@ -1,5 +1,8 @@
+ #!/usr/bin/env bash
+-# build_ovl24.sh - OVL24 parent context builder (offline only, independent copy of OVL22).
++# build_ovl24_parent_context_fix1.sh - OVL24-fix1 independent builder.
++# Independent fix1 fork: fixes ONLY MyMenu modular-page LEFT/RIGHT routing and
++# replaces PUA numeric-badge digits with native vector rectangles.  Writes
++# only into build/ovl24-parent-context-fix1; old OVL24 source/build untouched.
+ # Baseline: OVL21 SDVisual source copy + read-only ABI v1.1 host core.
+ # Writes only into build/ovl24-parent-context; never touches OVL18/19/20/21/22.
+ set -euo pipefail
+@@ -9,8 +12,8 @@
+ PACK="$MLV2/pack_smod.py"
+ MODLD="$MLV2/mod_v2.ld"
+ REFLOC="$MLV2/reference_layout_a7c203.txt"
+-OUT="$ROOT/build/ovl24-parent-context"
+-FORK="$ROOT/src/ovl24-parent-context"
++OUT="$ROOT/build/ovl24-parent-context-fix1"
++FORK="$ROOT/src/ovl24-parent-context-fix1"
+ ABI="$ROOT/src/page_abi"
+ TOOLS="$ROOT/tools/ovl24"
+ TARGET="${1:-mod}"
+@@ -121,4 +124,4 @@
+ case "$TARGET" in
+     mod) build_mod ;;
+     *) echo "usage: bash build_ovl24.sh [mod]" >&2; exit 2 ;;
+-esac+esac
+--- a/qemu-native-bridge/ovl24/src/ui-observe-ovl13.c
++++ b/qemu-native-bridge/ovl24-fix1/src/ui-observe-ovl13.c
+@@ -176,16 +176,20 @@
+         void (*callback)(int,uint32_t *)=dlsym(RTLD_NEXT,"_ZN12InputService16callback_convertEiP16_InfraInputEvent");
+         if (!callback) { record("input.callback.error",1); continue; }
+         /* A7C 2.03 application key bases (viewUnified2 hardware remap table):
+-         *   ENTER 0x15010040, MENU 0x150100f0, UP/DOWN/LEFT/RIGHT
++         *   ENTER 0x15010040, MENU 0x150100f0, UP/DOWN/RIGHT/LEFT
+          *   0x15010050/60/70/80, PLAY 0x150100d0, S1 half-shutter 0x15010020,
+          *   DISP 0x15010180.
++         * FIX1: libObj KEY_TACT_RIGHT=0x1af remaps to base 0x...70 (press
++         * 0x...72), KEY_TACT_LEFT=0x15 to base 0x...80 (press 0x...82).
++         * The old observer copied the overlay's swapped labels; commands
++         * "left"/"right" now inject physical LEFT/RIGHT event ids.
+          * callback_convert -> changeTactStatus(event[2]):
+          *   event[2]=1 -> status 2 -> EventQueue id = base+2 (PRESS)
+          *   event[2]=0 -> status 1 -> EventQueue id = base+1 (RELEASE)
+          * OVL13 sends PRESS first then RELEASE (OVL8 sent the pair reversed). */
+         uint32_t base=action==4 ? 0x15010040 : action==5 ? 0x15010180 :
+                       action==6 ? 0x15010050 : action==7 ? 0x15010060 :
+-                      action==8 ? 0x15010070 : action==9 ? 0x15010080 :
++                      action==8 ? 0x15010080 : action==9 ? 0x15010070 :
+                       action==10 ? 0x150100d0 : action==11 ? 0x15010020 : 0x150100f0;
+         if (action==1) {
+             menu_existed_before_menu = stock_menu_exists();
+--- a/qemu-native-bridge/ovl24/src/ui-observe-ovl18.c
++++ b/qemu-native-bridge/ovl24-fix1/src/ui-observe-ovl18.c
+@@ -179,16 +179,20 @@
+         void (*callback)(int,uint32_t *)=dlsym(RTLD_NEXT,"_ZN12InputService16callback_convertEiP16_InfraInputEvent");
+         if (!callback) { record("input.callback.error",1); continue; }
+         /* A7C 2.03 application key bases (viewUnified2 hardware remap table):
+-         *   ENTER 0x15010040, MENU 0x150100f0, UP/DOWN/LEFT/RIGHT
++         *   ENTER 0x15010040, MENU 0x150100f0, UP/DOWN/RIGHT/LEFT
+          *   0x15010050/60/70/80, PLAY 0x150100d0, S1 half-shutter 0x15010020,
+          *   DISP 0x15010180.
++         * FIX1: libObj KEY_TACT_RIGHT=0x1af remaps to base 0x...70 (press
++         * 0x...72), KEY_TACT_LEFT=0x15 to base 0x...80 (press 0x...82).
++         * The old observer copied the overlay's swapped labels; commands
++         * "left"/"right" now inject physical LEFT/RIGHT event ids.
+          * callback_convert -> changeTactStatus(event[2]):
+          *   event[2]=1 -> status 2 -> EventQueue id = base+2 (PRESS)
+          *   event[2]=0 -> status 1 -> EventQueue id = base+1 (RELEASE)
+          * OVL13 sends PRESS first then RELEASE (OVL8 sent the pair reversed). */
+         uint32_t base=action==4 ? 0x15010040 : action==5 ? 0x15010180 :
+                       action==6 ? 0x15010050 : action==7 ? 0x15010060 :
+-                      action==8 ? 0x15010070 : action==9 ? 0x15010080 :
++                      action==8 ? 0x15010080 : action==9 ? 0x15010070 :
+                       action==10 ? 0x150100d0 : action==11 ? 0x15010020 : 0x150100f0;
+         if (action==1) {
+             menu_existed_before_menu = stock_menu_exists();
+
+# 发布审查脱敏说明（2026-12-21）：原 diff 末尾包含新增文件
+# src/ovl24-parent-context-fix1/ovl24_badge_digit_rects.h 的全文（63 行、119 个由官方 raw
+# 生成的矩形）。该表已因缺少再分发依据移出公开包，所以这里连同其 diff hunk 一并移除。
+# 其余差异未改；完整原始 diff 仍留在未发布工作区。生成方法见 docs/BUILD_AND_TEST.md §5。

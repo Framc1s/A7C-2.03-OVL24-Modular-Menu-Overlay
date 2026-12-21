@@ -1,0 +1,285 @@
+{
+ "schema": "ovl24-fix1-static-audit-v1",
+ "generated": "2026-12-21T00:17:31",
+ "checks": {
+  "runner_compiles_ast": {
+   "ok": true,
+   "bytes": 119355,
+   "sha256": "40b1ff8870655ccadc64a9994fc48b1062b5729765e8fe06615a282fc8e33719"
+  },
+  "run50_template_unmodified": {
+   "ok": true,
+   "sha256": "f4570e1625102a52e02b51a30858ba69c78d04cc5003f7395010b1aa7642e175"
+  },
+  "staging_template_unmodified": {
+   "ok": true,
+   "sha256": "03ec333f57b390023de21069a09608d06f4fa32ee9476d068a5ad38040989053"
+  },
+  "pin_PIN_BUNDLE_SIZE = 130408": {
+   "ok": true,
+   "expected": "PIN_BUNDLE_SIZE = 130408"
+  },
+  "pin_PIN_BUNDLE_SHA": {
+   "ok": true,
+   "expected": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941"
+  },
+  "pin_PIN_MOD_SIZE = 104772": {
+   "ok": true,
+   "expected": "PIN_MOD_SIZE = 104772"
+  },
+  "pin_PIN_MOD_SHA": {
+   "ok": true,
+   "expected": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e"
+  },
+  "pin_PIN_PACK_SIZE = 84032": {
+   "ok": true,
+   "expected": "PIN_PACK_SIZE = 84032"
+  },
+  "pin_PIN_PACK_SHA": {
+   "ok": true,
+   "expected": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc"
+  },
+  "pin_PACK_REMOTE": {
+   "ok": true,
+   "expected": "PACK_REMOTE = \"/tmp/images/a7c2_ui.pack\""
+  },
+  "pin_INSTALL_BUDGET_S = 60.0": {
+   "ok": true,
+   "expected": "INSTALL_BUDGET_S = 60.0"
+  },
+  "no_service_session_call": {
+   "ok": true
+  },
+  "no_stop_senser_call": {
+   "ok": true
+  },
+  "no_auto_key_injection_tokens": {
+   "ok": true
+  },
+  "hot_0336_raises_before_auth": {
+   "ok": true
+  },
+  "direct_path_only_cold_0D29": {
+   "ok": true
+  },
+  "exactly_one_run_step_install_call": {
+   "ok": true,
+   "count": 1
+  },
+  "install_cap_check_present": {
+   "ok": true
+  },
+  "install_cap_order": {
+   "ok": true,
+   "pos_cap": 99958,
+   "pos_set": 100208,
+   "pos_call": 100278
+  },
+  "pack_exact_path_constant": {
+   "ok": true
+  },
+  "pack_update_modes_exact_only": {
+   "ok": true
+  },
+  "pack_update_reuses_old_pin_constants": {
+   "ok": true
+  },
+  "pack_update_replace_rechecks_old_before_write": {
+   "ok": true
+  },
+  "pack_camera_side_readback_required": {
+   "ok": true
+  },
+  "pack_rollback_exact_only": {
+   "ok": true
+  },
+  "pack_written_after_f5_gate": {
+   "ok": true
+  },
+  "pack_readback_before_install": {
+   "ok": true
+  },
+  "staging_23_cmds_and_bodies_identical_to_run50": {
+   "ok": true,
+   "count": 23
+  },
+  "staging_23_cmds_and_bodies_identical_to_first_deploy_ovl24": {
+   "ok": true,
+   "count": 23
+  },
+  "staging_offsets_preserved": {
+   "ok": true
+  },
+  "staging_pin_matches_runner": {
+   "ok": true,
+   "sha256": "da2fe40b0c6f906eb9a3b0c028039f3f9ac3d932b244501f1d10e6b7d88674ba"
+  },
+  "no_forbidden_write_paths_in_runner_literals": {
+   "ok": true,
+   "calls": [
+    "put_file:'/tmp/jiritsu/a7c_sd_watchdog.sh'",
+    "put_file:'/tmp/jiritsu/c2.bin'",
+    "put_file:'/tmp_bt/mlv2_guard'",
+    "put_file:PACK_REMOTE",
+    "put_file:shell.ram + '/go'",
+    "put_file:shell.ram + '/input'",
+    "rm_file:'/tmp/jiritsu/c2.bin'",
+    "rm_file:PACK_REMOTE",
+    "rm_file:RAM + '/go'",
+    "rm_file:shell.ram + '/go'"
+   ]
+  },
+  "wrapper_ascii_and_paths": {
+   "ok": true,
+   "bytes": 2560,
+   "sha256": "41e7f5ead65d359160d08389cf4eeffc70a686a6230b9a5572dd5f1c43c7a091"
+  },
+  "cmd_INSTALL_CMD6": {
+   "ok": true,
+   "chars": 938,
+   "ascii": true
+  },
+  "cmd_A1_CMD": {
+   "ok": true,
+   "chars": 1080,
+   "ascii": true
+  },
+  "cmd_A2_CMD": {
+   "ok": true,
+   "chars": 482,
+   "ascii": true
+  },
+  "cmd_A4_CMD": {
+   "ok": true,
+   "chars": 1769,
+   "ascii": true
+  },
+  "cmd_PRE_CMD": {
+   "ok": true,
+   "chars": 546,
+   "ascii": true
+  },
+  "cmd_PACK_PRECHECK_CMD": {
+   "ok": true,
+   "chars": 560,
+   "ascii": true
+  },
+  "cmd_PACK_READBACK_CMD": {
+   "ok": true,
+   "chars": 325,
+   "ascii": true
+  },
+  "cmd_PACK_TARGET_RECHECK_CMD": {
+   "ok": true,
+   "chars": 336,
+   "ascii": true
+  },
+  "selftest_local_assets_all_pinned": {
+   "ok": true,
+   "bundle_bytes": 130408,
+   "bundle_sha256": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941",
+   "mod_sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+   "pack_sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+   "segments": {
+    "core": true,
+    "req": true,
+    "guard": true,
+    "mod": true
+   },
+   "watchdog_pinned": true,
+   "script23_pinned": true
+  },
+  "selftest_pack_precheck_absent": {
+   "ok": true,
+   "state": "absent-ready",
+   "pre_other": 3
+  },
+  "selftest_pack_precheck_conflict": {
+   "ok": true,
+   "state": "conflict-or-bad-target"
+  },
+  "selftest_pack_precheck_old_exact_unchanged_reuse": {
+   "ok": true,
+   "state": "update-old-exact-reuse",
+   "mode": "update-verify-reuse-unchanged"
+  },
+  "selftest_pack_precheck_dir_and_mount_gates": {
+   "ok": true,
+   "missing_dir_ok": false,
+   "tmpfs_ok": false
+  },
+  "selftest_pack_place_ok": {
+   "ok": true,
+   "state": "verified",
+   "put": [
+    [
+     "/tmp/images/a7c2_ui.pack",
+     84032,
+     true
+    ],
+    [
+     "/tmp/images/a7c2_ui.pack",
+     84032,
+     true
+    ],
+    [
+     "/tmp/images/a7c2_ui.pack",
+     84032,
+     true
+    ]
+   ],
+   "other": true
+  },
+  "selftest_pack_rollback_exact": {
+   "ok": true,
+   "rm": [
+    [
+     "/tmp/images/a7c2_ui.pack",
+     true
+    ]
+   ]
+  },
+  "selftest_pack_readback_mismatch_rejected": {
+   "ok": true,
+   "state": "readback-mismatch"
+  },
+  "selftest_pack_other_entry_change_rejected": {
+   "ok": true,
+   "other": false
+  },
+  "selftest_pack_old_exact_unchanged_no_upload_or_delete": {
+   "ok": true,
+   "state": "verified",
+   "put": [],
+   "rm": []
+  },
+  "selftest_pack_target_appeared_refused": {
+   "ok": true,
+   "state": "target-appeared-no-overwrite",
+   "put": []
+  },
+  "selftest_changed_pack_old_exact_requires_replace": {
+   "ok": true
+  },
+  "selftest_changed_pack_recheck_mismatch_no_write": {
+   "ok": true
+  },
+  "selftest_changed_pack_replace_exact_no_delete_readback_new": {
+   "ok": true,
+   "put": [
+    [
+     "/tmp/images/a7c2_ui.pack",
+     84032,
+     true
+    ]
+   ],
+   "rm": [],
+   "state": "verified"
+  },
+  "selftest_changed_pack_post_install_exact_new_only": {
+   "ok": true
+  }
+ },
+ "errors": [],
+ "ok": true
+}

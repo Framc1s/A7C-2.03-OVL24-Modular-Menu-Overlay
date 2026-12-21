@@ -1,0 +1,81 @@
+{
+  "schema": "ovl24-fix2-public-verification-v1",
+  "status": "PASS-offline-public-rebuild; fix2 real-device status is the owner's 2026-12-21 17:54 report",
+  "public_source_tree": "source/a7c-menu-overlay/src/ovl24-keys-fix2",
+  "public_build_script": "source/a7c-menu-overlay/build_ovl24_keys_fix2.sh",
+  "fix2_mod": {
+    "bytes": 104760,
+    "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+    "fnv1a32": "90e1e169"
+  },
+  "fix2_bundle": {
+    "bytes": 130396,
+    "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+    "fnv1a32": "d0d5f5f3",
+    "layout": "core(0,11032) || req(11032,1168) || guard(12200,13436) || mod(25636,104760)",
+    "pack_unchanged": true
+  },
+  "pack": {
+    "bytes": 84032,
+    "sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+    "fnv1a32": "393ded2c",
+    "note": "same pin as old and fix1; not written by fix2"
+  },
+  "shared_segments": {
+    "core": {"bytes": 11032, "sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af", "fnv1a32": "01dfa030"},
+    "req": {"bytes": 1168, "sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65", "fnv1a32": "12e386f8"},
+    "guard": {"bytes": 13436, "sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5", "fnv1a32": "87d13be7"}
+  },
+  "rebuild": {
+    "scratch_copy_outside_release_tree": true,
+    "external_arm_toolchain_not_in_package": true,
+    "two_locally_generated_headers_only_in_scratch_copy": true,
+    "generated_outputs_not_in_release_tree": true,
+    "runs": 2,
+    "byte_identical_across_runs": true,
+    "matches_fix2_pin": true,
+    "code_bytes": 104224,
+    "bss_bytes": 491520,
+    "code_plus_bss": 595744,
+    "budget_max": 614400,
+    "rlc1_nlib": 2,
+    "rlc1_nrel": 88,
+    "prohibited_relocations": 0,
+    "audit_ok": true,
+    "log": "fix2-public-rebuild.log",
+    "mod_audit": "fix2-mod-audit.json"
+  },
+  "host_truth_test": {
+    "positive_checks": 22,
+    "negative_control_caught": true,
+    "negative_control_exit_code": 1,
+    "command": "bash source/a7c-menu-overlay/tests/keys_fix2/run_host_truth_test.sh",
+    "log": "fix2-host-truth-test.log"
+  },
+  "abi_host_tests": {
+    "result": "PASS (968 checks)",
+    "mock_a_checks": 968,
+    "mock_b_checks": 968,
+    "normalized_a_b_identical": true,
+    "repeat_a_byte_identical": true,
+    "old_source_recompiled_legacy_pass": true,
+    "old_legacy_trace_byte_identical_to_baseline": true,
+    "strict_rejects_legacy_style_pass": true,
+    "precompiled_frozen_objects": "SKIP (not in public package)",
+    "log": "fix2-public-abi-host-tests.log"
+  },
+  "bundle_pin_check": {
+    "method": "concatenate core+req+guard+fix2-mod from private deployment inputs in memory; no binary copied into public tree",
+    "bytes": 130396,
+    "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+    "matches_pin": true,
+    "public_package_contains_binary": false
+  },
+  "real_device_evidence_boundary": {
+    "provided": "owner stated at 2026-12-21 17:54 +08:00 that fix2 tests now pass",
+    "fix2_host_install_receipt_provided": false,
+    "fix2_per_item_results_provided": false,
+    "fix2_photos_or_logs_provided": false,
+    "not_inferred": "install path, receipt, per-item details, timestamps beyond the owner's 17:54 report"
+  }
+}

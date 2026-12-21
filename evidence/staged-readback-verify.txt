@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "total_wc_matches_bundle": true,
+ "pieces": {
+  "/tmp_bt/mlv2/core.bin": {
+   "got_size": 11032,
+   "got_sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+   "got_fnv_size": 11032,
+   "got_fnv1a_32": "01dfa030",
+   "expected_size": 11032,
+   "expected_sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+   "expected_fnv1a_32": "01dfa030",
+   "match": true
+  },
+  "/tmp_bt/mlv2.req": {
+   "got_size": 1168,
+   "got_sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+   "got_fnv_size": 1168,
+   "got_fnv1a_32": "12e386f8",
+   "expected_size": 1168,
+   "expected_sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+   "expected_fnv1a_32": "12e386f8",
+   "match": true
+  },
+  "/tmp_bt/mlv2_guard": {
+   "got_size": 13436,
+   "got_sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+   "got_fnv_size": 13436,
+   "got_fnv1a_32": "87d13be7",
+   "expected_size": 13436,
+   "expected_sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+   "expected_fnv1a_32": "87d13be7",
+   "match": true
+  },
+  "/tmp_bt/mods/MenuOverlay.mod": {
+   "got_size": 104772,
+   "got_sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+   "got_fnv_size": 104772,
+   "got_fnv1a_32": "c1856301",
+   "expected_size": 104772,
+   "expected_sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+   "expected_fnv1a_32": "c1856301",
+   "match": true
+  }
+ }
+}

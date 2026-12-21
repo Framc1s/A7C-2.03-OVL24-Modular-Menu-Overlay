@@ -1,0 +1,73 @@
+{
+  "schema": "ovl24-fix1-preflight-v1",
+  "generated": "2026-12-21T00:13:33",
+  "ok": true,
+  "errors": [],
+  "checks": {
+    "old_mod_preserved": {
+      "ok": true,
+      "size": 103620,
+      "sha256": "43d7c54c21572565c1b5ec4d2cf4d035bcb11672174956b32c65e31fa91af658"
+    },
+    "old_bundle_preserved": {
+      "ok": true,
+      "size": 129256,
+      "sha256": "aabd82caddb35eb79d33791e8c3c482c48f8d60eb4b1df29bd9f0e40a2a22c9c"
+    },
+    "old_runner_preserved": {
+      "ok": true,
+      "size": 114911,
+      "sha256": "11423c7c2afb1478be253056f1d32ebe0f05c7f925aae9762119eb466ac23e99"
+    },
+    "old_evidence_report_present": {
+      "ok": true,
+      "size": 21846,
+      "sha256": "f3fbb876258985e400c282a8a179fbab1b7c93581a36d16141405087c0c09879"
+    },
+    "new_mod_pin": {
+      "ok": true,
+      "size": 104772,
+      "sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+      "fnv1a32": "c1856301"
+    },
+    "new_bundle_pin": {
+      "ok": true,
+      "size": 130408,
+      "sha256": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941",
+      "fnv1a32": "9cc2139b"
+    },
+    "package_mod_equals_new_mod": {
+      "ok": true
+    },
+    "pack_byte_identical_old_new": {
+      "ok": true,
+      "size": 84032,
+      "sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc"
+    },
+    "bundle_shared_prefix_unchanged": {
+      "ok": true
+    },
+    "new_mod_structural_audit": {
+      "ok": true,
+      "code_size": 104236,
+      "bss_size": 491520,
+      "code_plus_bss": 595756,
+      "nrel": 88
+    },
+    "fix1_copy_unchanged_ovl15_fullmenu.h": {
+      "ok": true
+    },
+    "fix1_copy_unchanged_ovl15_fullmenu_mod.c": {
+      "ok": true
+    },
+    "fix1_copy_unchanged_ovl22_backend.c": {
+      "ok": true
+    },
+    "fix1_copy_unchanged_ovl21_native.c": {
+      "ok": true
+    },
+    "fix1_copy_unchanged_menu_model.c": {
+      "ok": true
+    }
+  }
+}

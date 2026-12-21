@@ -1,0 +1,10 @@
+strict_rejects_trace_begin
+A|frame|idx=1|type=decl|page=demo.standard|title=Demo Menu
+A|decl|layout=list|page=demo.standard|cursor=0|scroll=0|items=2|focused=1
+A|end|rc=0
+A|visible|1
+A|frame|idx=2|type=custom|page=demo.toggle|title=Custom Toggle
+A|end|rc=-8
+A|visible|0
+strict_rejects_trace_end
+strict_rejects_failures=0

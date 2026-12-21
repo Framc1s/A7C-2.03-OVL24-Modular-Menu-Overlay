@@ -1,0 +1,42 @@
+A|frame|idx=1|type=decl|page=demo.standard|title=Demo Menu
+A|decl|layout=list|page=demo.standard|cursor=0|scroll=0|items=2|focused=1
+A|end|rc=0
+A|visible|1
+A|frame|idx=2|type=custom|page=demo.toggle|title=Custom Toggle
+A|panel|style=1|state=0|rect=24,24,592,340
+A|panel|style=2|state=0|rect=40,76,560,48
+A|panel|style=3|state=0|rect=472,86,104,28
+A|select|style=1|state=1|rect=40,76,560,48
+A|text|style=1|rect=40,30,560,24|Custom Toggle
+A|text|style=2|rect=64,88,320,24|Toggle
+A|text|style=3|rect=480,88,88,24|OFF
+A|text|style=4|rect=40,140,560,24|LEFT/RIGHT adjust, CONFIRM toggles
+A|text|style=4|rect=40,316,560,24|0
+A|end|rc=0
+A|visible|1
+A|frame|idx=3|type=custom|page=demo.toggle|title=Custom Toggle
+A|panel|style=1|state=0|rect=24,24,592,340
+A|panel|style=2|state=0|rect=40,76,560,48
+A|panel|style=3|state=1|rect=472,86,104,28
+A|select|style=1|state=1|rect=40,76,560,48
+A|text|style=1|rect=40,30,560,24|Custom Toggle
+A|text|style=2|rect=64,88,320,24|Toggle
+A|text|style=3|rect=480,88,88,24|ON
+A|text|style=4|rect=40,140,560,24|LEFT/RIGHT adjust, CONFIRM toggles
+A|text|style=4|rect=40,316,560,24|1
+A|end|rc=0
+A|visible|1
+A|frame|idx=4|type=decl|page=demo.standard|title=Demo Menu
+A|decl|layout=list|page=demo.standard|cursor=0|scroll=0|items=2|focused=1
+A|end|rc=0
+A|visible|1
+A|visible|0
+A|frame|idx=5|type=decl|page=demo.grid|title=Demo Grid
+A|decl|layout=grid|page=demo.grid|cursor=0|scroll=0|items=4|focused=1
+A|end|rc=0
+A|visible|1
+A|frame|idx=6|type=decl|page=demo.grid|title=Demo Grid
+A|decl|layout=grid|page=demo.grid|cursor=3|scroll=0|items=4|focused=1
+A|end|rc=0
+A|visible|1
+A|visible|0

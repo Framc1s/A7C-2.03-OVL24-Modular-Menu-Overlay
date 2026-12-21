@@ -1,0 +1,35 @@
+# 本地构建/测试产物（不提交）
+build/
+__pycache__/
+*.pyc
+*.o
+*.exe
+*.elf
+*.map
+
+# 不分发的持久/私有输入
+*.mod
+*.pack
+*.bin
+*.ttf
+*.ltt
+*.DAT
+*.dat
+*.img
+*.rgba4444
+*.zip
+*.7z
+.venv/
+venv/
+node_modules/
+
+# 仅本地生成、不得上传的官方衍生几何表
+source/a7c-menu-overlay/src/ovl24-parent-context-fix1/ovl15_icon_masks.h
+source/a7c-menu-overlay/src/ovl24-parent-context-fix1/ovl24_badge_digit_rects.h
+source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl15_icon_masks.h
+source/a7c-menu-overlay/src/ovl24-keys-fix2/ovl24_badge_digit_rects.h
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "remote": "/tmp/images/a7c2_ui.pack",
+ "dir_remote": "/tmp/images",
+ "dir_is_dir": true,
+ "dir_line": "drwxr-xr-x    2 0        0            16384 Jan  1 00:06 /tmp/images",
+ "mount_line": "/dev/nflasha10 /tmp vfat rw,sync,dirsync,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0",
+ "mount_flash_vfat_rw": true,
+ "target_existed": true,
+ "target_regular": true,
+ "target_size": 84032,
+ "target_sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+ "target_identical_to_pin": true,
+ "target_exact_old_deploy_pin": true,
+ "old_pin_size": 84032,
+ "old_pin_sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+ "new_pin_size": 84032,
+ "new_pin_sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+ "new_pack_differs_from_old": false,
+ "update_mode": "update-verify-reuse-unchanged",
+ "write_permitted": false,
+ "reuse_without_write": true,
+ "pre_names": [
+  ".",
+  "..",
+  "MYingHeiC-Big5-SJ_wIcon.ltt",
+  "MYingHeiC-GB18030-SJ_wIcon.ltt",
+  "Sony_DI_Icons.ttf",
+  "a7c2_ui.pack"
+ ],
+ "pre_other_lines": [
+  "-rw-r--r--    1 0        0          1150740 Jan  1  2011 MYingHeiC-Big5-SJ_wIcon.ltt",
+  "-rw-r--r--    1 0        0          2054740 Jan  1  2011 MYingHeiC-GB18030-SJ_wIcon.ltt",
+  "-rw-r--r--    1 0        0           619664 Jan  1  2011 Sony_DI_Icons.ttf"
+ ],
+ "state": "update-old-exact-reuse",
+ "created_by_this_run": false,
+ "replaced_by_this_run": false
+}

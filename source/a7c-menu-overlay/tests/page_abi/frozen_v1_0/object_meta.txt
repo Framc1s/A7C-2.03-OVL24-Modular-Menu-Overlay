@@ -1,0 +1,17 @@
+frozen_at=2026-12-20
+compiler=clang version 22.1.8
+target=x86_64-windows-gnu (zig cc bundled clang)
+cflags=-std=c99 -Wall -Wextra -Werror -pedantic -Wmissing-prototypes -Wstrict-prototypes -Wshadow -O2 -fno-common
+frozen_header_sha256:
+6a024a63824b4d57cc195075b01b6a246c5c36ba7819e01158a82317975db617 *page_abi.h
+e2c3b543841631a42daf36bfbbb67b03cbdf61f3e8b74a80c7fc3c67ee6df19a *page_abi_limits.h
+2543b6fbb241b5a4aa6fa6db1660718793f6a0cd0d75e0e9d0dbc5d79309c557 *page_abi_page.h
+7610a8493b5ad00e691122fb5e7a4895a53fe109afe80cfff6fbd246a5327923 *page_abi_services.h
+137fdace7f087e27f74035c65caa8b5b30cf65caebdf9890a2503f56b71b780f *page_abi_status.h
+e0402444cb453d4427fa779673c71e5c150def5dab88119897a65c54d3d9300f *page_abi_version.h
+object_sha256:
+2a33bd1bd4eaba4a23f43a593d77bff41611d452735efefee7d58624d4291672 *page_demo_custom_toggle.o
+4c649b13e9e776316b154434655020a245968dc610daf6435f73ed4542a85dc7 *page_demo_standard_grid.o
+edd62009aae61d743cb00d38e3dbed383cbe15cdbce19214de2587ee773efed2 *page_demo_standard_list.o
+182edcf74f20537976c270748f85e0ef31a63119dca42f47e204138e9a6544df *page_registry_demo.o
+note=Only valid for these exact objects + this compiler/target; not extrapolated.

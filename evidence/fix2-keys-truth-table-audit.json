@@ -1,0 +1,254 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "firmware KEY_TACT_RIGHT=0x1af -> base 0x15010070 -> press 0x15010072",
+      "ok": true,
+      "detail": "{'remap': {'record_off': '0xb95f44', 'src': '0x1af', 'base': '0x15010070', 'sentinel': '0x7ffffffe'}, 'name': {'entry_off': '0x14495b0', 'name': 'KEY_TACT_RIGHT'}}"
+    },
+    {
+      "check": "firmware KEY_TACT_LEFT=0x15 -> base 0x15010080 -> press 0x15010082",
+      "ok": true,
+      "detail": "{'remap': {'record_off': '0xb95f50', 'src': '0x15', 'base': '0x15010080', 'sentinel': '0x7ffffffe'}, 'name': {'entry_off': '0x1449520', 'name': 'KEY_TACT_LEFT'}}"
+    },
+    {
+      "check": "fix1 deploy mod == fix1 build mod (byte equal)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix1 installed/build mod size=104772 sha256=89b4c047...df085e",
+      "ok": true,
+      "detail": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e"
+    },
+    {
+      "check": "fix1 mod code section == fix1 ELF .text (whole section)",
+      "ok": true,
+      "detail": "code_size=104236"
+    },
+    {
+      "check": "fix1 ELF contains swapped map_action TBB bytes 9e9c99969c9c919337",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix2 mod code section == fix2 ELF .text (whole section)",
+      "ok": true,
+      "detail": "size=104760 sha=2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6 code_size=104224"
+    },
+    {
+      "check": "fix2 ELF contains canonical (pre-fix1) map_action TBB bytes 999797979797929438",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix1 header: LEFT_PRESS==0x72 RIGHT_PRESS==0x82 (inverted names)",
+      "ok": true,
+      "detail": "{'OVL15_KEY_LEFT_PRESS': 352387186, 'OVL15_KEY_RIGHT_PRESS': 352387202}"
+    },
+    {
+      "check": "fix2 header: RIGHT_PRESS==0x15010072 LEFT_PRESS==0x15010082",
+      "ok": true,
+      "detail": "{'OVL15_KEY_LEFT_PRESS': 352387202, 'OVL15_KEY_RIGHT_PRESS': 352387186}"
+    },
+    {
+      "check": "fix1 map_action: ACT_LEFT->RIGHT, ACT_RIGHT->LEFT (compensation) ",
+      "ok": true,
+      "detail": "('PAGE_INPUT_RIGHT', 'PAGE_INPUT_LEFT')"
+    },
+    {
+      "check": "fix2 map_action canonical: ACT_LEFT->LEFT, ACT_RIGHT->RIGHT",
+      "ok": true,
+      "detail": "('PAGE_INPUT_LEFT', 'PAGE_INPUT_RIGHT')"
+    },
+    {
+      "check": "fix1 gateway accepts ACT_LEFT; fix2 accepts ACT_RIGHT",
+      "ok": true,
+      "detail": "{'fix1': 'ACT_LEFT', 'fix2': 'ACT_RIGHT'}"
+    },
+    {
+      "check": "fix2 QEMU: every key command is a physical code (k+8hex), none left/right",
+      "ok": true,
+      "detail": "29 key commands"
+    },
+    {
+      "check": "fix2 QEMU: recorded input.key.press sequence == scenario physical codes",
+      "ok": true,
+      "detail": "recorded=29 scenario=29"
+    },
+    {
+      "check": "fix2 QEMU: physical 0x72 press present / 0x82 press present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix2 QEMU: PAGE_DISPATCH in sequence [4,4,3,3,4,3,3,4,3,3]",
+      "ok": true,
+      "detail": "[4, 4, 3, 3, 4, 3, 3, 4, 3, 3]"
+    },
+    {
+      "check": "fix2 QEMU: PAGE_DISPATCH depth sequence [2,2,1,0,2,1,0,2,1,0] (hub depth1/list depth2/reentry)",
+      "ok": true,
+      "detail": "[2, 2, 1, 0, 2, 1, 0, 2, 1, 0]"
+    },
+    {
+      "check": "fix2 QEMU: 3 GATEWAY opens (initial + 2 reentries), PAGE_OPEN counts 1,2,3",
+      "ok": true,
+      "detail": "{'gateway': 3, 'opens': [1, 2, 3]}"
+    },
+    {
+      "check": "fix2 QEMU: no direction reversal anywhere in the dispatch list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix2 QEMU 04-gateway-level2 fingerprint == fix1 same-state fingerprint 38a0f9c451acde4f",
+      "ok": true,
+      "detail": "38a0f9c451acde4f"
+    },
+    {
+      "check": "fix2 observer command header accepts physical codes only (no memcmp left/right/up/down aliases)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fix2 scenarios use only code commands",
+      "ok": true,
+      "detail": "['phys_keys_hub_list.steps', 'phys_keys_other_columns.steps']"
+    },
+    {
+      "check": "counterexample double-swap is CAUGHT (RIGHT->3, LEFT->4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "negative control good map accepted (RIGHT->4, LEFT->3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "counterexample wrong observer is CAUGHT (name != recorded physical code)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "counterexample swapped observer aliases would be CAUGHT by code-only naming",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "fix1_mod_sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+    "fix2_mod_sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+    "fix2_mod_size": 104760,
+    "firmware": {
+      "remap": {
+        "431": {
+          "record_off": "0xb95f44",
+          "src": "0x1af",
+          "base": "0x15010070",
+          "sentinel": "0x7ffffffe"
+        },
+        "21": {
+          "record_off": "0xb95f50",
+          "src": "0x15",
+          "base": "0x15010080",
+          "sentinel": "0x7ffffffe"
+        }
+      },
+      "names": {
+        "0x1af": {
+          "entry_off": "0x14495b0",
+          "name": "KEY_TACT_RIGHT"
+        },
+        "0x15": {
+          "entry_off": "0x1449520",
+          "name": "KEY_TACT_LEFT"
+        }
+      }
+    },
+    "source": {
+      "fix1_H": {
+        "OVL15_KEY_LEFT_PRESS": 352387186,
+        "OVL15_KEY_RIGHT_PRESS": 352387202
+      },
+      "fix2_H": {
+        "OVL15_KEY_LEFT_PRESS": 352387202,
+        "OVL15_KEY_RIGHT_PRESS": 352387186
+      },
+      "fix1_map_action": [
+        "PAGE_INPUT_RIGHT",
+        "PAGE_INPUT_LEFT"
+      ],
+      "fix2_map_action": [
+        "PAGE_INPUT_LEFT",
+        "PAGE_INPUT_RIGHT"
+      ],
+      "fix1_gateway": "ACT_LEFT",
+      "fix2_gateway": "ACT_RIGHT"
+    },
+    "qemu": {
+      "press": [
+        "0x150100f2",
+        "0x15010082",
+        "0x15010042",
+        "0x15010082",
+        "0x15010082",
+        "0x15010062",
+        "0x15010062",
+        "0x15010062",
+        "0x15010062",
+        "0x15010072",
+        "0x15010062",
+        "0x15010072",
+        "0x15010062",
+        "0x15010062",
+        "0x15010072",
+        "0x15010072",
+        "0x15010072",
+        "0x15010082",
+        "0x15010082",
+        "0x15010072",
+        "0x15010072",
+        "0x15010082",
+        "0x15010082",
+        "0x15010082",
+        "0x15010072",
+        "0x15010072",
+        "0x15010072",
+        "0x15010082",
+        "0x15010082"
+      ],
+      "dispatch_in": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      "dispatch_depth": [
+        2,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gateway": 3,
+      "opens": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

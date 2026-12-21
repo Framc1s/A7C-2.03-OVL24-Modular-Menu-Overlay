@@ -1,0 +1,520 @@
+{
+  "schema": "ovl24-fix1-qemu-evidence-v1",
+  "key": {
+    "fix1_target_final": {
+      "ok": true,
+      "glyph_log": [
+        "OVL21 OVL24F1_GLYPH mode=2 custom_pua=0 vector=1 probe=1"
+      ],
+      "gateway": [
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1",
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1"
+      ],
+      "page_open_counts": [
+        1,
+        2
+      ],
+      "page_dispatch_sequence": [
+        {
+          "in": 4,
+          "rc": 2,
+          "depth": 2,
+          "n": 1
+        },
+        {
+          "in": 3,
+          "rc": 3,
+          "depth": 1,
+          "n": 2
+        },
+        {
+          "in": 3,
+          "rc": 6,
+          "depth": 0,
+          "n": 3
+        },
+        {
+          "in": 4,
+          "rc": 2,
+          "depth": 2,
+          "n": 4
+        },
+        {
+          "in": 3,
+          "rc": 3,
+          "depth": 1,
+          "n": 5
+        },
+        {
+          "in": 3,
+          "rc": 6,
+          "depth": 0,
+          "n": 6
+        }
+      ],
+      "interpretation": "RIGHT(4): depth1->2 list A; LEFT(3): depth2->1 hub; LEFT(3): depth1->0 parent; repeated -> re-entry (PAGE_OPEN count 1,2)."
+    },
+    "fix1_target_custom": {
+      "ok": true,
+      "glyph_log": [
+        "OVL21 OVL24F1_GLYPH mode=1 custom_pua=1 vector=0 probe=1"
+      ],
+      "gateway": [
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1",
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1"
+      ],
+      "page_open_counts": [
+        1,
+        2
+      ],
+      "page_dispatch_sequence": [
+        {
+          "in": 4,
+          "rc": 2,
+          "depth": 2,
+          "n": 1
+        },
+        {
+          "in": 3,
+          "rc": 3,
+          "depth": 1,
+          "n": 2
+        },
+        {
+          "in": 3,
+          "rc": 6,
+          "depth": 0,
+          "n": 3
+        },
+        {
+          "in": 4,
+          "rc": 2,
+          "depth": 2,
+          "n": 4
+        },
+        {
+          "in": 3,
+          "rc": 3,
+          "depth": 1,
+          "n": 5
+        },
+        {
+          "in": 3,
+          "rc": 6,
+          "depth": 0,
+          "n": 6
+        }
+      ],
+      "interpretation": "RIGHT(4): depth1->2 list A; LEFT(3): depth2->1 hub; LEFT(3): depth1->0 parent; repeated -> re-entry (PAGE_OPEN count 1,2)."
+    },
+    "oldmod_repro": {
+      "gateway": [
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1",
+        "OVL24 GATEWAY cursor=2 entry=2 cat=0 subtab=1"
+      ],
+      "page_open_counts": [
+        1,
+        2
+      ],
+      "page_dispatch_sequence": [
+        {
+          "in": 3,
+          "rc": 6,
+          "depth": 0,
+          "n": 1
+        }
+      ],
+      "old_bug": "with old mod, physical LEFT (0x15010082) after the gateway row produced GATEWAY + PAGE_OPEN count=1, and physical RIGHT (0x15010072) produced PAGE_INPUT_LEFT/pop: reversed as reported on hardware."
+    },
+    "observer_physical_ids": {
+      "left_cmd_event_id": "0x15010082",
+      "right_cmd_event_id": "0x15010072",
+      "left_press_count": 14,
+      "right_press_count": 12
+    }
+  },
+  "custom_font_original_path_pixel_identity": {
+    "00-main": {
+      "old_sha256": "fb952a910165aca81b30724f4278e63b0dac92a863a1d6252b013db04e776343",
+      "new_sha256": "fb952a910165aca81b30724f4278e63b0dac92a863a1d6252b013db04e776343",
+      "diff_pixels": 0
+    },
+    "01-native-menu": {
+      "old_sha256": "ec7048251ba3f6be1881ba1cb599c03680597f05ab37f55bafdfb8e45ee6588a",
+      "new_sha256": "ec7048251ba3f6be1881ba1cb599c03680597f05ab37f55bafdfb8e45ee6588a",
+      "diff_pixels": 0
+    },
+    "02-mods-off": {
+      "old_sha256": "c11e531ea49b74635d461a607a46acbc591c772e23db9d1e0e07026a4cf2eb6e",
+      "new_sha256": "c11e531ea49b74635d461a607a46acbc591c772e23db9d1e0e07026a4cf2eb6e",
+      "diff_pixels": 0
+    },
+    "03-on-final": {
+      "old_sha256": "bb4639686de71594df5c6076708414882169ee204e2e8b2fb2912a90c52aa63a",
+      "new_sha256": "bb4639686de71594df5c6076708414882169ee204e2e8b2fb2912a90c52aa63a",
+      "diff_pixels": 0,
+      "old_frame": "oldmod_badge_custom_seq/attempt1/03-on-seq-2-f014.rgba4444",
+      "new_frame": "fix1_badge_custom_seq/attempt1/03-on-seq-3-f015.rgba4444"
+    },
+    "historical_old_custom_match_00_03": {
+      "00-main": true,
+      "01-native-menu": true,
+      "02-mods-off": true,
+      "03-on": true
+    }
+  },
+  "non_target_regression_custom_font": {
+    "old_run": "fix1_reg_seq_old",
+    "new_run": "fix1_reg_seq_new",
+    "categories": {
+      "cat0": {
+        "old_final": "cat0_list_seq-3.rgba4444",
+        "new_final": "cat0_list_seq-3.rgba4444",
+        "old_sha256": "df768bb7818134c86dcd7e3a33306c58822b92bda891c5bc9f45b96d0d1e0add",
+        "new_sha256": "df768bb7818134c86dcd7e3a33306c58822b92bda891c5bc9f45b96d0d1e0add",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 3
+      },
+      "cat1": {
+        "old_final": "cat1_list_seq-2.rgba4444",
+        "new_final": "cat1_list_seq-3.rgba4444",
+        "old_sha256": "d9f0207de34ee49093571b1a557e84025e34b877a0b61f9271bf368bdd09c89f",
+        "new_sha256": "d9f0207de34ee49093571b1a557e84025e34b877a0b61f9271bf368bdd09c89f",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 2,
+        "new_capture_count": 3
+      },
+      "cat2": {
+        "old_final": "cat2_list_seq-3.rgba4444",
+        "new_final": "cat2_list_seq-3.rgba4444",
+        "old_sha256": "ffbfff5b2a37ac368b69e45ccc72fc8037b87c84a1ef4b2fff30802dc3b50d11",
+        "new_sha256": "ffbfff5b2a37ac368b69e45ccc72fc8037b87c84a1ef4b2fff30802dc3b50d11",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 3
+      },
+      "cat3": {
+        "old_final": "cat3_list_seq-3.rgba4444",
+        "new_final": "cat3_list_seq-3.rgba4444",
+        "old_sha256": "bb5cab5ef764c6727c7f19d321f5b88094ae9809751f9684cdcdd681e3451829",
+        "new_sha256": "bb5cab5ef764c6727c7f19d321f5b88094ae9809751f9684cdcdd681e3451829",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 3
+      },
+      "cat4": {
+        "old_final": "cat4_list_seq-2.rgba4444",
+        "new_final": "cat4_list_seq-2.rgba4444",
+        "old_sha256": "5fbd0f97117f9d948a23405295f7af50ee3fdff1d1c19db4c8e5c661e6d45c36",
+        "new_sha256": "5fbd0f97117f9d948a23405295f7af50ee3fdff1d1c19db4c8e5c661e6d45c36",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 2,
+        "new_capture_count": 2
+      },
+      "cat5": {
+        "old_final": "cat5_list_seq-3.rgba4444",
+        "new_final": "cat5_list_seq-2.rgba4444",
+        "old_sha256": "134ae03d81fb1210a760ac8ab7ab81c6747fc1e0aee98dc4b1149da7e58bafcf",
+        "new_sha256": "134ae03d81fb1210a760ac8ab7ab81c6747fc1e0aee98dc4b1149da7e58bafcf",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 2
+      },
+      "cat6": {
+        "old_final": "cat6_list_seq-3.rgba4444",
+        "new_final": "cat6_list_seq-3.rgba4444",
+        "old_sha256": "acf999c0a139b1f86edd53ef4bc58adf9f64b93969ea542523683ae62a12dcb2",
+        "new_sha256": "acf999c0a139b1f86edd53ef4bc58adf9f64b93969ea542523683ae62a12dcb2",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 3
+      },
+      "cat7": {
+        "old_final": "cat7_list_seq-3.rgba4444",
+        "new_final": "cat7_list_seq-3.rgba4444",
+        "old_sha256": "094a52c2085e1e8fda306e0b690a1efdba7cf06f31e05fbc8a67a270a943b492",
+        "new_sha256": "094a52c2085e1e8fda306e0b690a1efdba7cf06f31e05fbc8a67a270a943b492",
+        "settled_final_pixel_identical": true,
+        "old_capture_count": 3,
+        "new_capture_count": 3
+      }
+    },
+    "all_8_categories_final_frames_identical": true,
+    "observer_no_gateway_or_page_open_in_either_run": true,
+    "note": "Original-column navigation and final settled frames are byte-identical old vs fix1 with the injected custom font. Some early animation-phase frames were captured at different points; all eight old final frames are present byte-identically in the fix1 run. No modular page was opened (0 GATEWAY / 0 PAGE_OPEN)."
+  },
+  "official_font_old_vs_new": {
+    "old_frame": "oldmod_badge_oa_seq/attempt1/03-on-seq-6-f017.rgba4444",
+    "new_frame": "fix1_badge_oa_seq/attempt1/03-on-seq-6-f017.rgba4444",
+    "old_sha256": "4766d641d831e50f6e545db3b0a0f86669c52b5b8f34c631a23c914c2414c7b1",
+    "new_sha256": "53dfa0dd9906e3b1a6ecd90f99bbb8e9c4e72d83c7ca453e17ffc88b75c4b3c5",
+    "changed_pixels_total": 1975,
+    "outside_digit_bands_changed_pixels": 0,
+    "digit_bands": [
+      {
+        "digit": 1,
+        "rect_x0_y0_x1_y1_inclusive": [
+          63,
+          59,
+          93,
+          99
+        ]
+      },
+      {
+        "digit": 2,
+        "rect_x0_y0_x1_y1_inclusive": [
+          63,
+          112,
+          93,
+          152
+        ]
+      },
+      {
+        "digit": 3,
+        "rect_x0_y0_x1_y1_inclusive": [
+          63,
+          165,
+          93,
+          205
+        ]
+      },
+      {
+        "digit": 4,
+        "rect_x0_y0_x1_y1_inclusive": [
+          63,
+          218,
+          93,
+          258
+        ]
+      },
+      {
+        "digit": 5,
+        "rect_x0_y0_x1_y1_inclusive": [
+          63,
+          271,
+          93,
+          311
+        ]
+      }
+    ],
+    "interpretation": "Only pixels in the five numeric-digit bands change; non-digit regions incl. all other icons/bars have zero pixel changes. Bands include spill pixels of the old wrong official-font PUA glyphs; the new vector digits stay inside the official 27x27 badge box."
+  },
+  "old_official_vs_old_custom": {
+    "changed_pixels_total": 2055,
+    "outside_digit_bands_changed_pixels": 19,
+    "note": "Cross-font icon anti-alias edge differences outside digit bands (19 px on row icons) already exist between old official/custom; old->new within the same official font outside digit bands is exactly zero."
+  },
+  "new_official_vs_old_custom": {
+    "changed_pixels_total": 170,
+    "outside_digit_bands_changed_pixels": 19,
+    "note": "Cross-font icon anti-alias edge differences outside digit bands (19 px on row icons) already exist between old official/custom; old->new within the same official font outside digit bands is exactly zero."
+  },
+  "new_official_vs_new_custom": {
+    "changed_pixels_total": 170,
+    "outside_digit_bands_changed_pixels": 19,
+    "note": "Cross-font icon anti-alias edge differences outside digit bands (19 px on row icons) already exist between old official/custom; old->new within the same official font outside digit bands is exactly zero."
+  },
+  "digits": [
+    {
+      "digit": 1,
+      "badge_xywh": [
+        63,
+        59,
+        27,
+        27
+      ],
+      "custom_core_pixels_ge_0_5": 49,
+      "vector_pixels": 49,
+      "core_iou": 1.0,
+      "custom_bbox_xyxy_local": [
+        9,
+        4,
+        14,
+        22
+      ],
+      "vector_bbox_xyxy_local": [
+        9,
+        4,
+        14,
+        22
+      ],
+      "centroid_delta_vector_minus_custom_px": [
+        0.0,
+        0.0
+      ],
+      "coverage_mass_custom": 56.5,
+      "coverage_mass_vector": 49.0,
+      "official_font_old_wrong_glyph_coverage_mass": 157.9,
+      "old_official_wrong_glyph_pixels_including_spill": 496,
+      "changed_pixels_digit_band_old_official_to_new_official": 496,
+      "non_target_pixels_changed_outside_digit_bands": 0,
+      "old_to_new_changed_bbox_xyxy_inclusive": [
+        65,
+        63,
+        93,
+        97
+      ]
+    },
+    {
+      "digit": 2,
+      "badge_xywh": [
+        63,
+        112,
+        27,
+        27
+      ],
+      "custom_core_pixels_ge_0_5": 78,
+      "vector_pixels": 80,
+      "core_iou": 0.975,
+      "custom_bbox_xyxy_local": [
+        9,
+        4,
+        16,
+        22
+      ],
+      "vector_bbox_xyxy_local": [
+        9,
+        4,
+        16,
+        22
+      ],
+      "centroid_delta_vector_minus_custom_px": [
+        -0.07,
+        -0.05
+      ],
+      "coverage_mass_custom": 77.4,
+      "coverage_mass_vector": 80.0,
+      "official_font_old_wrong_glyph_coverage_mass": 138.3,
+      "old_official_wrong_glyph_pixels_including_spill": 334,
+      "changed_pixels_digit_band_old_official_to_new_official": 334,
+      "non_target_pixels_changed_outside_digit_bands": 0,
+      "old_to_new_changed_bbox_xyxy_inclusive": [
+        65,
+        116,
+        86,
+        149
+      ]
+    },
+    {
+      "digit": 3,
+      "badge_xywh": [
+        63,
+        165,
+        27,
+        27
+      ],
+      "custom_core_pixels_ge_0_5": 81,
+      "vector_pixels": 86,
+      "core_iou": 0.9419,
+      "custom_bbox_xyxy_local": [
+        9,
+        4,
+        16,
+        22
+      ],
+      "vector_bbox_xyxy_local": [
+        8,
+        4,
+        16,
+        22
+      ],
+      "centroid_delta_vector_minus_custom_px": [
+        -0.19,
+        0.04
+      ],
+      "coverage_mass_custom": 78.1,
+      "coverage_mass_vector": 86.0,
+      "official_font_old_wrong_glyph_coverage_mass": 149.0,
+      "old_official_wrong_glyph_pixels_including_spill": 354,
+      "changed_pixels_digit_band_old_official_to_new_official": 354,
+      "non_target_pixels_changed_outside_digit_bands": 0,
+      "old_to_new_changed_bbox_xyxy_inclusive": [
+        65,
+        169,
+        87,
+        202
+      ]
+    },
+    {
+      "digit": 4,
+      "badge_xywh": [
+        63,
+        218,
+        27,
+        27
+      ],
+      "custom_core_pixels_ge_0_5": 91,
+      "vector_pixels": 91,
+      "core_iou": 0.957,
+      "custom_bbox_xyxy_local": [
+        8,
+        4,
+        17,
+        22
+      ],
+      "vector_bbox_xyxy_local": [
+        8,
+        4,
+        17,
+        22
+      ],
+      "centroid_delta_vector_minus_custom_px": [
+        -0.14,
+        -0.1
+      ],
+      "coverage_mass_custom": 91.6,
+      "coverage_mass_vector": 91.0,
+      "official_font_old_wrong_glyph_coverage_mass": 178.2,
+      "old_official_wrong_glyph_pixels_including_spill": 429,
+      "changed_pixels_digit_band_old_official_to_new_official": 429,
+      "non_target_pixels_changed_outside_digit_bands": 0,
+      "old_to_new_changed_bbox_xyxy_inclusive": [
+        65,
+        222,
+        91,
+        256
+      ]
+    },
+    {
+      "digit": 5,
+      "badge_xywh": [
+        63,
+        271,
+        27,
+        27
+      ],
+      "custom_core_pixels_ge_0_5": 85,
+      "vector_pixels": 91,
+      "core_iou": 0.9341,
+      "custom_bbox_xyxy_local": [
+        9,
+        4,
+        16,
+        22
+      ],
+      "vector_bbox_xyxy_local": [
+        9,
+        4,
+        16,
+        22
+      ],
+      "centroid_delta_vector_minus_custom_px": [
+        -0.1,
+        -0.45
+      ],
+      "coverage_mass_custom": 79.6,
+      "coverage_mass_vector": 91.0,
+      "official_font_old_wrong_glyph_coverage_mass": 140.0,
+      "old_official_wrong_glyph_pixels_including_spill": 362,
+      "changed_pixels_digit_band_old_official_to_new_official": 362,
+      "non_target_pixels_changed_outside_digit_bands": 0,
+      "old_to_new_changed_bbox_xyxy_inclusive": [
+        65,
+        275,
+        90,
+        308
+      ]
+    }
+  ]
+}

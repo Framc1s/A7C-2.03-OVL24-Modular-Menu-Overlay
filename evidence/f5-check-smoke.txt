@@ -1,0 +1,5 @@
+$ /tmp_bt/mlv2_guard check /tmp_bt/mlv2.req
+--- rc=0 ---
+TARGET /proc/162 view_bias=00cba000 testcmd_bias=fe9ac000
+STATE hooks=v2 v1_build=-1 shim=shim
+MLV2_RESULT=0 changed=0

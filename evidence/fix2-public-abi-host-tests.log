@@ -1,0 +1,71 @@
+compiler=gcc
+Old-source recompiled legacy trace: byte-identical to v1.0 baseline
+SKIP frozen precompiled-object link: four .o fixtures are not present in this release
+backend=mock-a
+PASS version_and_sha
+PASS arena_bounds
+PASS registry_demo_and_order
+PASS declarative_no_ops
+PASS grid_navigation
+trace_probe=A|frame|idx=1|type=decl|
+summary=toggle_on=0,init=2,enter=2,exit=2,destroy=2,suspend=1,resume=1,left=1,right=1,confirm=2
+PASS custom_toggle_lifecycle
+PASS reject_abi_and_duplicate
+PASS reject_topology
+PASS reject_quotas_and_resources
+PASS reject_registry_resource_budget
+PASS reject_callbacks_and_actions
+PASS quarantine_isolates_bad_page
+PASS runtime_bad_result_and_draw_budget
+PASS v11_registry_metadata
+PASS r4c_versions_and_sizes
+PASS v11_flags_archetype_and_budget
+PASS v11_feature_page_and_unregister
+sem_radio_p0=lines=11,bytes=635,sha256=240bf4a87b85ad5a9c7519f61c16cb97d7b5f6ecfd944b258190d04744bb03a8
+sem_radio_p1=lines=11,bytes=628,sha256=3bd715c63e44f67e14b9ed940bb12924c631f92e57b62dd87b103aa2b7123a43
+PASS option_dialog_radio_tristate
+sem_rows_p0=lines=15,bytes=757,sha256=46ddd7e361494aa3e234d36ac28ccde02cb8364eea5b56f0c35e8b91ba547246
+sem_rows_p0_x2=lines=30,bytes=1514,sha256=d1b8b8b2725314abc4a49a88d1e920feb4b7af30c5fd68bd1eacb81f43b2876e
+PASS rows_strict_r4a_and_focus
+PASS adjust_archetype
+PASS progress_events_l1_l11
+RESULT: PASS (968 checks)
+---
+backend=mock-b
+PASS version_and_sha
+PASS arena_bounds
+PASS registry_demo_and_order
+PASS declarative_no_ops
+PASS grid_navigation
+trace_probe=B|comp_begin|idx=1|type=
+summary=toggle_on=0,init=2,enter=2,exit=2,destroy=2,suspend=1,resume=1,left=1,right=1,confirm=2
+PASS custom_toggle_lifecycle
+PASS reject_abi_and_duplicate
+PASS reject_topology
+PASS reject_quotas_and_resources
+PASS reject_registry_resource_budget
+PASS reject_callbacks_and_actions
+PASS quarantine_isolates_bad_page
+PASS runtime_bad_result_and_draw_budget
+PASS v11_registry_metadata
+PASS r4c_versions_and_sizes
+PASS v11_flags_archetype_and_budget
+PASS v11_feature_page_and_unregister
+sem_radio_p0=lines=11,bytes=635,sha256=240bf4a87b85ad5a9c7519f61c16cb97d7b5f6ecfd944b258190d04744bb03a8
+sem_radio_p1=lines=11,bytes=628,sha256=3bd715c63e44f67e14b9ed940bb12924c631f92e57b62dd87b103aa2b7123a43
+PASS option_dialog_radio_tristate
+sem_rows_p0=lines=15,bytes=757,sha256=46ddd7e361494aa3e234d36ac28ccde02cb8364eea5b56f0c35e8b91ba547246
+sem_rows_p0_x2=lines=30,bytes=1514,sha256=d1b8b8b2725314abc4a49a88d1e920feb4b7af30c5fd68bd1eacb81f43b2876e
+PASS rows_strict_r4a_and_focus
+PASS adjust_archetype
+PASS progress_events_l1_l11
+RESULT: PASS (968 checks)
+---
+Normalized backend A/B transcript: identical
+Repeat run A vs A: byte-identical
+Old-source recompiled legacy compatibility: PASS
+strict_rejects_legacy_style: legacy-style strict page rejected (PASS)
+Old-source legacy trace (v1.0 snapshot baseline): byte-identical
+Fixture/custom page object SHA-256:
+c61980b60e573158873456c0a9d2f9841bfd6a2637ec87701f14a3061055621e  /tmp/a7c_public_abi_test_out/fixture_page_demo_custom_toggle.o
+ALL PAGE_ABI HOST TESTS PASSED (mock-a + mock-b; same page fixtures; no heap allocator symbols)

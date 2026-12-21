@@ -1,0 +1,3 @@
+$ busybox sha256sum /tmp/jiritsu/c2.bin 2>&1
+--- rc=0 ---
+4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941  /tmp/jiritsu/c2.bin

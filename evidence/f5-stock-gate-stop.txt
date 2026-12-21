@@ -1,0 +1,5 @@
+ovl24 F5 stock gate: REFUSED (install not sent)
+time=2026-12-21T00:19:50
+STATE hooks=v2 v1_build=-1 shim=shim
+MLV2_RESULT=0 changed=0
+action=stop immediately; NO cleanup; NO umount; NO install
