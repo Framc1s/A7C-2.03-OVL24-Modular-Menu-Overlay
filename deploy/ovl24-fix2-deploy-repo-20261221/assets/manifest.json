@@ -1,0 +1,159 @@
+{
+  "schema": "ovl24-fix2-asset-manifest-v1",
+  "product": "A7CII OVL24 Parent Context",
+  "version": "fix2",
+  "status": "offline-verified-candidate-not-real-device-accepted-NOT-GO",
+  "target": {
+    "device": "Sony A7C (ILCE-7C)",
+    "system": "2.03",
+    "version_lock": "39119_08.2026013101",
+    "host_os": "Windows x64"
+  },
+  "pins": {
+    "mod": {
+      "role": "product",
+      "path": "assets/mod/MenuOverlay.mod",
+      "bytes": 104760,
+      "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+      "fnv1a32": "90e1e169"
+    },
+    "pack": {
+      "role": "product",
+      "path": "assets/pack/a7c2_ui.pack",
+      "bytes": 84032,
+      "sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+      "fnv1a32": "393ded2c"
+    },
+    "bundle": {
+      "role": "product",
+      "path": "assets/bundle/ovl24-bundle.bin",
+      "bytes": 130396,
+      "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+      "fnv1a32": "d0d5f5f3"
+    },
+    "core": {
+      "role": "runtime",
+      "path": "assets/runtime/mlv2_core.bin",
+      "bytes": 11032,
+      "sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+      "fnv1a32": "01dfa030"
+    },
+    "req": {
+      "role": "runtime",
+      "path": "assets/runtime/mlv2.req",
+      "bytes": 1168,
+      "sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+      "fnv1a32": "12e386f8"
+    },
+    "guard": {
+      "role": "runtime",
+      "path": "assets/runtime/mlv2_guard_compact.elf",
+      "bytes": 13436,
+      "sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+      "fnv1a32": "87d13be7"
+    },
+    "watchdog": {
+      "role": "runtime",
+      "path": "assets/runtime/a7c_sd_watchdog.sh",
+      "bytes": 4670,
+      "sha256": "dbb1898eff73382b8aaa35f4cc29362845b8930b3ab7acb205ac63cdfd71c1fe",
+      "fnv1a32": "3ede0cda"
+    },
+    "runtime_helper": {
+      "role": "runtime",
+      "path": "assets/runtime/firstlight_run3.py",
+      "bytes": 4473,
+      "sha256": "4a9ba616234e3156126354aae21b446a492dd44014fadf87abf7bc4aaa3d89d0",
+      "fnv1a32": "fa60185f"
+    },
+    "host_jiritsu": {
+      "role": "runtime",
+      "path": "assets/host/a7c_jiritsu.py",
+      "bytes": 114028,
+      "sha256": "3ff5b90798302079e5aa1a7f41e959f5c3d60d3dc3bd55388581753260a573d2",
+      "fnv1a32": "a6bdfd2b"
+    },
+    "host_usb_lock": {
+      "role": "runtime",
+      "path": "assets/host/usb_lock.py",
+      "bytes": 7048,
+      "sha256": "51a33827dd1bd3dcc811d821151bc09a47f5320c9108d974b327c5422928c950",
+      "fnv1a32": "01106c5a"
+    },
+    "host_payload": {
+      "role": "runtime",
+      "path": "assets/host/payload/launch.so",
+      "bytes": 440,
+      "sha256": "c22deba2d43a6643c628a0dd5e7f524fa7b50dcc766fcee0eb37d667895c4b24",
+      "fnv1a32": "9defbaf8"
+    },
+    "script23": {
+      "role": "runner-input",
+      "path": "scripts/mount-script-3a-steps1-23.sh",
+      "bytes": 2899,
+      "sha256": "43497c3f60aed74f14a0fd519aed74b7571d434abb29808c1707023f9ac7208c",
+      "fnv1a32": "2410fa05"
+    },
+    "runner": {
+      "role": "runner-input",
+      "path": "scripts/firstlight_ovl24_fix2.py",
+      "bytes": 121253,
+      "sha256": "3765cef40aed031ad62febe9a0e276fd629757cc310ab8dfd461d48a8ba18ffa",
+      "fnv1a32": "38f75615"
+    },
+    "preflight": {
+      "role": "runner-input",
+      "path": "scripts/preflight.py",
+      "bytes": 22156,
+      "sha256": "5b7eb30f35e88dd8335dd653a2c2d19b56c3c878875e717e67fd2a089f3fe4c4",
+      "fnv1a32": "f012fbfc"
+    },
+    "deploy_wrapper": {
+      "role": "runner-input",
+      "path": "scripts/deploy.ps1",
+      "bytes": 6032,
+      "sha256": "420ad7d2dc0821bdcb86e18c7f4f3459206f1787c71fa01a71ea0c770b7f5b4b",
+      "fnv1a32": "30b4b01c"
+    },
+    "pnp_probe": {
+      "role": "runner-input",
+      "path": "scripts/pnp_probe.ps1",
+      "bytes": 2843,
+      "sha256": "3dacd68de411066a75932eeee7dfd07739453cb0a54a33dcc689234892af8c75",
+      "fnv1a32": "324b44f0"
+    }
+  },
+  "bundle_layout": [
+    {
+      "pin": "core",
+      "offset": 0,
+      "bytes": 11032
+    },
+    {
+      "pin": "req",
+      "offset": 11032,
+      "bytes": 1168
+    },
+    {
+      "pin": "guard",
+      "offset": 12200,
+      "bytes": 13436
+    },
+    {
+      "pin": "mod",
+      "offset": 25636,
+      "bytes": 104760
+    }
+  ],
+  "not_allowed": {
+    "fix1_mod": {
+      "bytes": 104772,
+      "sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+      "fnv1a32": "c1856301"
+    },
+    "fix1_bundle": {
+      "bytes": 130408,
+      "sha256": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941"
+    }
+  }
+}

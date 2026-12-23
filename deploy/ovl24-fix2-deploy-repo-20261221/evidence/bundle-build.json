@@ -1,0 +1,56 @@
+{
+  "schema": "ovl24-fix2-bundle-build-v1",
+  "status": "offline-candidate-NOT-GO",
+  "recipe": "bundle = assets/runtime/mlv2_core.bin || assets/runtime/mlv2.req || assets/runtime/mlv2_guard_compact.elf || assets/mod/MenuOverlay.mod",
+  "bundle": {
+    "path": "assets/bundle/ovl24-bundle.bin",
+    "bytes": 130396,
+    "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+    "fnv1a32": "d0d5f5f3"
+  },
+  "segments": {
+    "core": {
+      "path": "assets/runtime/mlv2_core.bin",
+      "offset": 0,
+      "bytes": 11032,
+      "sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+      "fnv1a32": "01dfa030"
+    },
+    "req": {
+      "path": "assets/runtime/mlv2.req",
+      "offset": 11032,
+      "bytes": 1168,
+      "sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+      "fnv1a32": "12e386f8"
+    },
+    "guard": {
+      "path": "assets/runtime/mlv2_guard_compact.elf",
+      "offset": 12200,
+      "bytes": 13436,
+      "sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+      "fnv1a32": "87d13be7"
+    },
+    "mod": {
+      "path": "assets/mod/MenuOverlay.mod",
+      "offset": 25636,
+      "bytes": 104760,
+      "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+      "fnv1a32": "90e1e169"
+    }
+  },
+  "prefix_provenance": {
+    "source": "preserved OVL24 fix1 bundle prefix (first 25636 B); reused unchanged",
+    "source_bundle": {
+      "bytes": 130408,
+      "sha256": "4f0d985ccf3baac5e835eb7f88fc984868729bc8119995609de78da8acb02941"
+    },
+    "note": "core/req/guard are byte-identical to the already pinned chain; only the mod segment is fix2"
+  },
+  "changed_prefix_bytes": 0,
+  "changed_product_bytes": "mod only; pack stays identical; core/req/guard identical",
+  "forbidden_fix1_mod": {
+    "bytes": 104772,
+    "sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e",
+    "fnv1a32": "c1856301"
+  }
+}

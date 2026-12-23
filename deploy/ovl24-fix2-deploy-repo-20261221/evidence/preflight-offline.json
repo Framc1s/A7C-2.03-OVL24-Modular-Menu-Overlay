@@ -1,0 +1,181 @@
+{
+  "schema": "ovl24-fix2-preflight-v1",
+  "mode": "offline",
+  "time": "2026-12-21T09:12:33+08:00",
+  "repo_name": "ovl24-fix2-deploy-repo-20261221",
+  "status": "PASS",
+  "ok": true,
+  "assets": {
+    "ok": true,
+    "errors": [],
+    "files": {
+      "mod": {
+        "path": "assets/mod/MenuOverlay.mod",
+        "expected_bytes": 104760,
+        "expected_sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+        "bytes": 104760,
+        "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+        "fnv1a32": "90e1e169",
+        "ok": true
+      },
+      "pack": {
+        "path": "assets/pack/a7c2_ui.pack",
+        "expected_bytes": 84032,
+        "expected_sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+        "bytes": 84032,
+        "sha256": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+        "fnv1a32": "393ded2c",
+        "ok": true
+      },
+      "bundle": {
+        "path": "assets/bundle/ovl24-bundle.bin",
+        "expected_bytes": 130396,
+        "expected_sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+        "bytes": 130396,
+        "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+        "fnv1a32": "d0d5f5f3",
+        "ok": true
+      },
+      "core": {
+        "path": "assets/runtime/mlv2_core.bin",
+        "expected_bytes": 11032,
+        "expected_sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+        "bytes": 11032,
+        "sha256": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+        "fnv1a32": "01dfa030",
+        "ok": true
+      },
+      "req": {
+        "path": "assets/runtime/mlv2.req",
+        "expected_bytes": 1168,
+        "expected_sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+        "bytes": 1168,
+        "sha256": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+        "fnv1a32": "12e386f8",
+        "ok": true
+      },
+      "guard": {
+        "path": "assets/runtime/mlv2_guard_compact.elf",
+        "expected_bytes": 13436,
+        "expected_sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+        "bytes": 13436,
+        "sha256": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+        "fnv1a32": "87d13be7",
+        "ok": true
+      },
+      "watchdog": {
+        "path": "assets/runtime/a7c_sd_watchdog.sh",
+        "expected_bytes": 4670,
+        "expected_sha256": "dbb1898eff73382b8aaa35f4cc29362845b8930b3ab7acb205ac63cdfd71c1fe",
+        "bytes": 4670,
+        "sha256": "dbb1898eff73382b8aaa35f4cc29362845b8930b3ab7acb205ac63cdfd71c1fe",
+        "fnv1a32": "3ede0cda",
+        "ok": true
+      },
+      "runtime_helper": {
+        "path": "assets/runtime/firstlight_run3.py",
+        "expected_bytes": 4473,
+        "expected_sha256": "4a9ba616234e3156126354aae21b446a492dd44014fadf87abf7bc4aaa3d89d0",
+        "bytes": 4473,
+        "sha256": "4a9ba616234e3156126354aae21b446a492dd44014fadf87abf7bc4aaa3d89d0",
+        "fnv1a32": "fa60185f",
+        "ok": true
+      },
+      "host_jiritsu": {
+        "path": "assets/host/a7c_jiritsu.py",
+        "expected_bytes": 114028,
+        "expected_sha256": "3ff5b90798302079e5aa1a7f41e959f5c3d60d3dc3bd55388581753260a573d2",
+        "bytes": 114028,
+        "sha256": "3ff5b90798302079e5aa1a7f41e959f5c3d60d3dc3bd55388581753260a573d2",
+        "fnv1a32": "a6bdfd2b",
+        "ok": true
+      },
+      "host_usb_lock": {
+        "path": "assets/host/usb_lock.py",
+        "expected_bytes": 7048,
+        "expected_sha256": "51a33827dd1bd3dcc811d821151bc09a47f5320c9108d974b327c5422928c950",
+        "bytes": 7048,
+        "sha256": "51a33827dd1bd3dcc811d821151bc09a47f5320c9108d974b327c5422928c950",
+        "fnv1a32": "01106c5a",
+        "ok": true
+      },
+      "host_payload": {
+        "path": "assets/host/payload/launch.so",
+        "expected_bytes": 440,
+        "expected_sha256": "c22deba2d43a6643c628a0dd5e7f524fa7b50dcc766fcee0eb37d667895c4b24",
+        "bytes": 440,
+        "sha256": "c22deba2d43a6643c628a0dd5e7f524fa7b50dcc766fcee0eb37d667895c4b24",
+        "fnv1a32": "9defbaf8",
+        "ok": true
+      },
+      "script23": {
+        "path": "scripts/mount-script-3a-steps1-23.sh",
+        "expected_bytes": 2899,
+        "expected_sha256": "43497c3f60aed74f14a0fd519aed74b7571d434abb29808c1707023f9ac7208c",
+        "bytes": 2899,
+        "sha256": "43497c3f60aed74f14a0fd519aed74b7571d434abb29808c1707023f9ac7208c",
+        "fnv1a32": "2410fa05",
+        "ok": true
+      },
+      "runner": {
+        "path": "scripts/firstlight_ovl24_fix2.py",
+        "expected_bytes": 121253,
+        "expected_sha256": "3765cef40aed031ad62febe9a0e276fd629757cc310ab8dfd461d48a8ba18ffa",
+        "bytes": 121253,
+        "sha256": "3765cef40aed031ad62febe9a0e276fd629757cc310ab8dfd461d48a8ba18ffa",
+        "fnv1a32": "38f75615",
+        "ok": true
+      },
+      "preflight": {
+        "path": "scripts/preflight.py",
+        "expected_bytes": 22156,
+        "expected_sha256": "5b7eb30f35e88dd8335dd653a2c2d19b56c3c878875e717e67fd2a089f3fe4c4",
+        "bytes": 22156,
+        "sha256": "5b7eb30f35e88dd8335dd653a2c2d19b56c3c878875e717e67fd2a089f3fe4c4",
+        "fnv1a32": "f012fbfc",
+        "ok": true
+      },
+      "deploy_wrapper": {
+        "path": "scripts/deploy.ps1",
+        "expected_bytes": 6032,
+        "expected_sha256": "420ad7d2dc0821bdcb86e18c7f4f3459206f1787c71fa01a71ea0c770b7f5b4b",
+        "bytes": 6032,
+        "sha256": "420ad7d2dc0821bdcb86e18c7f4f3459206f1787c71fa01a71ea0c770b7f5b4b",
+        "fnv1a32": "30b4b01c",
+        "ok": true
+      },
+      "pnp_probe": {
+        "path": "scripts/pnp_probe.ps1",
+        "expected_bytes": 2843,
+        "expected_sha256": "3dacd68de411066a75932eeee7dfd07739453cb0a54a33dcc689234892af8c75",
+        "bytes": 2843,
+        "sha256": "3dacd68de411066a75932eeee7dfd07739453cb0a54a33dcc689234892af8c75",
+        "fnv1a32": "324b44f0",
+        "ok": true
+      },
+      "bundle_layout": {
+        "ok": true,
+        "bytes": 130396,
+        "sha256": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9"
+      },
+      "not_fix1_mod": {
+        "ok": true,
+        "forbidden_bytes": 104772,
+        "forbidden_sha256": "89b4c0474bfaa8094aa043d2d64f29f18bc9abcb8a85e648bc646937f4df085e"
+      }
+    }
+  },
+  "python": {
+    "ok": true,
+    "version": "3.13.9",
+    "implementation": "CPython",
+    "architecture": "64bit",
+    "supported_minors": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ]
+  },
+  "usb_or_camera_touched": false,
+  "plaintext": "PASS: repository pins only; USB/camera/driver were NOT inspected"
+}

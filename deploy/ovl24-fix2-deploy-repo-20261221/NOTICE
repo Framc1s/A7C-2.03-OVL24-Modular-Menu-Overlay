@@ -1,0 +1,30 @@
+OVL24 Parent Context (A7CII OVL24 Parent Context) — fix2 private deployment handoff
+Copyright (c) 2026 OVL24 project contributors.
+
+This repository is a private, non-commercial research/deployment handoff. It
+is not an official Sony product and is not affiliated with, endorsed by, or
+supported by Sony Corporation. "Sony", "ILCE-7C", and related names are
+trademarks of their respective owners.
+
+The fix2 package is an offline-verified candidate awaiting the owner's
+real-device acceptance. It is NOT GO. Host return or offline tests do not
+constitute real-device acceptance.
+
+Third-party or external inputs (not bundled):
+  * Windows, PowerShell, Python and the packages listed in requirements.lock.
+  * Sony-PMCA-RE and its dependencies, supplied by the operator at the
+    reviewed revision; its own license applies.
+  * libusb-win32/libusbK/WinUSB driver software and Zadig, used only by the
+    owner's manual driver preparation; their own licenses apply.
+  * Official Sony A7C 2.03 firmware data and any full-device backup, supplied
+    by the owner as external verification inputs. No Sony firmware binary is
+    intentionally included as a product asset in this package.
+  * The historical libusb-win32 driver package and Sony USB INF are not
+    redistributed here; the owner must obtain and install them manually.
+
+The MLV2 loader, guard, request layout and fix2 source snapshot are included
+only as far as needed to identify, verify, rebuild, or deploy this exact fix2
+candidate. Their provenance and exact pins are recorded in assets/manifest.json
+and evidence/. All third-party rights remain with their respective owners.
+
+License: see LICENSE (non-commercial research handoff; no public redistribution).

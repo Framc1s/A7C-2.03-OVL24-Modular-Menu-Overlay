@@ -1,0 +1,32 @@
+--- build_ovl24_parent_context_fix1.sh	2026-12-20 23:48:49.052071300 +0800
++++ build_ovl24_keys_fix2.sh	2026-12-21 07:52:30.549934300 +0800
+@@ -1,7 +1,7 @@
+-#!/usr/bin/env bash
+-# build_ovl24_parent_context_fix1.sh - OVL24-fix1 independent builder.
+-# Independent fix1 fork: fixes ONLY MyMenu modular-page LEFT/RIGHT routing and
+-# replaces PUA numeric-badge digits with native vector rectangles.  Writes
++﻿#!/usr/bin/env bash
++# build_ovl24_keys_fix2.sh - OVL24 keys root-cause fix (independent builder).
++# Independent fix2 fork of OVL24-fix1: corrects the shared event->ACT mapper
++# (physical RIGHT=0x72, LEFT=0x82) and reverts the bridge-only compensation.
+ # only into build/ovl24-parent-context-fix1; old OVL24 source/build untouched.
+ # Baseline: OVL21 SDVisual source copy + read-only ABI v1.1 host core.
+ # Writes only into build/ovl24-parent-context; never touches OVL18/19/20/21/22.
+@@ -12,8 +12,8 @@
+ PACK="$MLV2/pack_smod.py"
+ MODLD="$MLV2/mod_v2.ld"
+ REFLOC="$MLV2/reference_layout_a7c203.txt"
+-OUT="$ROOT/build/ovl24-parent-context-fix1"
+-FORK="$ROOT/src/ovl24-parent-context-fix1"
++OUT="$ROOT/build/ovl24-keys-fix2"
++FORK="$ROOT/src/ovl24-keys-fix2"
+ ABI="$ROOT/src/page_abi"
+ TOOLS="$ROOT/tools/ovl24"
+ TARGET="${1:-mod}"
+@@ -123,5 +123,5 @@
+ 
+ case "$TARGET" in
+     mod) build_mod ;;
+-    *) echo "usage: bash build_ovl24.sh [mod]" >&2; exit 2 ;;
++    *) echo "usage: bash build_ovl24_keys_fix2.sh [mod]" >&2; exit 2 ;;
+ esac

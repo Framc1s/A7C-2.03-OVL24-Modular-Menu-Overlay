@@ -1,0 +1,14 @@
+{
+  "schema": "ovl24-fix2-offline-tests-v1",
+  "time": "2026-12-21T09:12:33+08:00",
+  "repo_name": "ovl24-fix2-deploy-repo-20261221",
+  "offline_only": true,
+  "usb_or_camera_touched": false,
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "ok": true,
+  "elapsed_s": 1.298,
+  "failed_test_ids": []
+}

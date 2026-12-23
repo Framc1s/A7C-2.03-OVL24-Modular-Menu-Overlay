@@ -1,0 +1,6 @@
+COUNTEREXAMPLE: same host truth-table test compiled against the OVL24-fix1 header
+command: gcc -O0 -w -I src/ovl24-parent-context-fix1 -I src ../ovl24-fix1-20261220/tests/test_keys_truth_table_host.c -o /tmp/keys_truth_fix1
+run result: the test EXITS WITH FAILURE (wrapped in `if ...; then echo PASS; else echo DETECTED_FAILURE; fi` -> DETECTED_FAILURE)
+output:
+OVL15_KEY_RIGHT_PRESS=0x15010082 OVL15_KEY_LEFT_PRESS=0x15010072
+FAIL physical constant names are still inverted

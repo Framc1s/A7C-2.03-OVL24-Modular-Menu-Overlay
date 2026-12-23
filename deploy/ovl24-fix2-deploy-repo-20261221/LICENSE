@@ -1,0 +1,52 @@
+OVL24-FIX2 NON-COMMERCIAL RESEARCH HANDOFF LICENSE v1.0
+
+Copyright (c) 2026 OVL24 project contributors. All rights reserved.
+
+1. LIMITED GRANT
+   Permission is granted only to the named recipient and its authorized
+   collaborators to copy, inspect, modify, and use this repository and its
+   accompanying binaries for personal, non-commercial research, education,
+   and device-interoperability testing on hardware owned or lawfully
+   controlled by the recipient.
+
+2. NON-COMMERCIAL ONLY
+   No commercial use is permitted. Commercial use includes, without
+   limitation, sale, rental, paid installation, paid support, bundling into a
+   commercial product or service, or use by a for-profit entity in its
+   business operations. A separate written license is required for any such
+   use.
+
+3. NO PUBLIC REDISTRIBUTION
+   This is a private deployment-handoff repository, not a public release.
+   Permission to publish, redistribute, sublicense, or make the repository or
+   binaries available to the public, or to any third party outside the
+   authorized recipient's deployment team, is not granted.
+
+4. THIRD-PARTY MATERIAL
+   Third-party trademarks, driver packages, tools, libraries, firmware, and
+   other components remain the property of their respective owners and are
+   governed by their own terms. Nothing in this license grants rights to
+   Sony firmware, Sony trademarks, libusb-win32, Zadig, Sony-PMCA-RE, or any
+   other third-party material that is not included here.
+
+5. CONDITIONS
+   You must keep this notice and the accompanying NOTICE with all copies.
+   You may not use this material to circumvent access controls, to violate
+   law, or to interfere with devices you are not authorized to modify. Any
+   device modification is at the recipient's own risk.
+
+6. NO WARRANTY AND LIMITATION OF LIABILITY
+   THE SOFTWARE AND BINARIES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT
+   PERMITTED BY LAW, THE AUTHORS ARE NOT LIABLE FOR ANY DIRECT, INDIRECT,
+   INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR OTHER DAMAGES, OR FOR LOSS OF DATA,
+   DEVICE MALFUNCTION, OR BRICKING, ARISING FROM USE OF THIS MATERIAL.
+
+7. TERMINATION
+   This grant terminates automatically on any violation of its terms. On
+   termination you must stop using the material and destroy copies in your
+   control, except that you may retain one archival copy solely for dispute
+   or compliance purposes.
+
+SPDX-License-Identifier: LicenseRef-OVL24-Fix2-NonCommercial-1.0

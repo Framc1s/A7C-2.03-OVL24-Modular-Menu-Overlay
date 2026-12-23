@@ -1,0 +1,7 @@
+=== fix2 positive control ===
+OVL15_KEY_RIGHT_PRESS=0x15010072 OVL15_KEY_LEFT_PRESS=0x15010082
+PASS OVL21 parent context: physical 0x72=RIGHT=expand/deeper, 0x82=LEFT=collapse/back (22 checks)
+OVL15_KEY_RIGHT_PRESS=0x15010082 OVL15_KEY_LEFT_PRESS=0x15010072
+FAIL physical constant names are still inverted
+NEGATIVE_CONTROL_CAUGHT rc=1
+HOST_TRUTH_TEST PASS

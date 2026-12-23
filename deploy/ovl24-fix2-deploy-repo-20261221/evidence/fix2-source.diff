@@ -1,0 +1,81 @@
+--- ovl24-parent-context-fix1/ovl15_fullmenu.h	2026-12-20 15:35:12.356461100 +0800
++++ ovl24-keys-fix2/ovl15_fullmenu.h	2026-12-21 07:52:35.173929700 +0800
+@@ -7,11 +7,19 @@
+ #include "ovl5d_api.h"
+ 
+ /* Physical key press event ids (2.03 EventQueue::push, ev+4).  Release is
+- * press-1 and is swallowed only for keys this overlay consumed. */
++ * press-1 and is swallowed only for keys this overlay consumed.
++ *
++ * OVL24-fix2: the two direction constants were swapped in OVL24-fix1 (and all
++ * earlier inheritors).  2.03 firmware proves libObj KEY_TACT_RIGHT=0x1af
++ * remaps (viewUnified2 hardware table) to base 0x15010070 -> press
++ * 0x15010072, and KEY_TACT_LEFT=0x15 to base 0x15010080 -> press 0x15010082.
++ * Restore the physical names at this single source.  Both menu_apply() (the
++ * OVL21 parent context and the other stock-content columns) and the OVL22
++ * bridge consume the resulting canonical ACT values. */
+ #define OVL15_KEY_UP_PRESS       0x15010052u
+ #define OVL15_KEY_DOWN_PRESS     0x15010062u
+-#define OVL15_KEY_LEFT_PRESS     0x15010072u
+-#define OVL15_KEY_RIGHT_PRESS    0x15010082u
++#define OVL15_KEY_LEFT_PRESS     0x15010082u
++#define OVL15_KEY_RIGHT_PRESS    0x15010072u
+ #define OVL15_KEY_WHEEL_CW       0x15010092u
+ #define OVL15_KEY_WHEEL_CCW      0x150100a2u
+ 
+--- ovl24-parent-context-fix1/ovl22_bridge.c	2026-12-20 23:48:47.427590600 +0800
++++ ovl24-keys-fix2/ovl22_bridge.c	2026-12-21 07:52:35.186850600 +0800
+@@ -793,27 +793,24 @@
+ }
+ 
+ /* ---------------- action routing ------------------------------------------
+- * OVL24-fix1 hardware key correction, scoped to MyMenu modular pages only.
++ * OVL24-fix2: action routing is canonical again.
+  *
+- * The inherited OVL15 event mapper labels the two physical keys backwards:
+- * viewUnified2's hardware remap table has KEY_TACT_RIGHT(0x1af)->0x15010070
+- * (press 0x15010072) and KEY_TACT_LEFT(0x15)->0x15010080 (press 0x15010082),
+- * while ovl15_fullmenu_mod.c maps press 0x15010072 to ACT_LEFT and
+- * 0x15010082 to ACT_RIGHT.  QEMU's observer historically inherited the same
+- * swapped naming, which is why the old tests passed.  We intentionally do
+- * NOT change the global event->action mapper or menu_apply(): original
+- * factory columns/pages consume those legacy ACT_* values unchanged.  Only
+- * this bridge re-decodes the two directions for the modular page state
+- * machine, and the gateway accepts physical RIGHT (legacy ACT_LEFT). */
++ * The inversion was never in this bridge: it was in the shared event->ACT
++ * mapper (ovl15_fullmenu.h constants fed by ovl15_fullmenu_evq_push_hook).
++ * OVL24-fix1 compensated only here, so every action that fell through to
++ * menu_apply() -- the whole OVL21 parent context (category/subtab/list along
++ * "MyMenu", before the gateway and after leaving an ABI page) and the other
++ * factory columns -- stayed mirrored.  The mapper is now corrected at the
++ * source (physical RIGHT press 0x15010072 -> ACT_RIGHT, physical LEFT press
++ * 0x15010082 -> ACT_LEFT), so this bridge uses ACT_LEFT as LEFT and
++ * ACT_RIGHT as RIGHT, exactly like menu_apply(). */
+ static page_input_t map_action(const menu_action_t *act, uint32_t *src)
+ {
+     switch (act->type) {
+     case ACT_UP:       *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_UP;
+     case ACT_DOWN:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_DOWN;
+-    /* inherited ACT_LEFT comes from press 0x72 = physical RIGHT */
+-    case ACT_LEFT:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_RIGHT;
+-    /* inherited ACT_RIGHT comes from press 0x82 = physical LEFT */
+-    case ACT_RIGHT:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_LEFT;
++    case ACT_LEFT:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_LEFT;
++    case ACT_RIGHT:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_RIGHT;
+     case ACT_ENTER:    *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_CONFIRM;
+     case ACT_BACK:     *src = PAGE_INPUT_SOURCE_KEY;   return PAGE_INPUT_BACK;
+     case ACT_WHEEL_CW: *src = PAGE_INPUT_SOURCE_WHEEL; return PAGE_INPUT_DOWN;
+@@ -908,10 +905,9 @@
+ 
+     if (!rt->page_active) {
+         if (!rt->registry_ok || !rt->mymenu_patched || !rt->st) return 0;
+-        /* Physical RIGHT is legacy ACT_LEFT (see map_action comment above).
+-         * Enter the modular hub on RIGHT only; other factory rows never
+-         * reach this branch and keep their original menu_apply mapping. */
+-        if (act->type != ACT_ENTER && act->type != ACT_LEFT) return 0;
++        /* Canonical ACT: physical RIGHT (or ENTER) enters the modular hub;
++         * every other row/column still falls through to menu_apply(). */
++        if (act->type != ACT_ENTER && act->type != ACT_RIGHT) return 0;
+         if (rt->st->category == 0 && rt->st->subtab == 1 && rt->st->depth == 0 &&
+             rt->st->expand == EXPAND_LIST && rt->st->focus == FOCUS_LIST &&
+             rt->st->cursor == rt->orig_count) {

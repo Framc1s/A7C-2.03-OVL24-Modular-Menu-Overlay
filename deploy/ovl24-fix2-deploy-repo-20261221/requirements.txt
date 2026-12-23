@@ -1,0 +1,3 @@
+# Company-PC preparation is documented in docs/DEPLOY.md.  The repository
+# itself contains no wheels and this packaging task did not install anything.
+-r requirements.lock

@@ -1,0 +1,23 @@
+{
+  "schema": "ovl24-fix2-rebuild-result-v1",
+  "status": "PASS-offline-source-rebuild",
+  "toolchain_external": true,
+  "toolchain_note": "ARM_GCC supplied by environment; no toolchain path is a repository default",
+  "build_script": "src/a7c-menu-overlay/build_ovl24_keys_fix2.sh",
+  "output_log": "evidence/rebuild-mod.log",
+  "source_tree": "src/a7c-menu-overlay/src/ovl24-keys-fix2 plus page_abi/shared includes",
+  "rebuilt": {
+    "bytes": 104760,
+    "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+    "fnv1a32": "90e1e169"
+  },
+  "shipped": {
+    "bytes": 104760,
+    "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+    "fnv1a32": "90e1e169"
+  },
+  "byte_identical": true,
+  "expected_sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+  "mod_audit_json": "evidence/mod_audit.json",
+  "mod_audit_ok": true
+}

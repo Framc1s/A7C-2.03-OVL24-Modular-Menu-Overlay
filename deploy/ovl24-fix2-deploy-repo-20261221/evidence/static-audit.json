@@ -1,0 +1,277 @@
+{
+  "schema": "ovl24-fix2-static-audit-v1",
+  "time": "2026-12-21T09:12:31+08:00",
+  "repo_name": "ovl24-fix2-deploy-repo-20261221",
+  "offline_only": true,
+  "checks": {
+    "manifest_schema": {
+      "ok": true
+    },
+    "manifest_pins_exact": {
+      "ok": true,
+      "pins": {
+        "mod": true,
+        "pack": true,
+        "bundle": true,
+        "core": true,
+        "req": true,
+        "guard": true,
+        "watchdog": true,
+        "runtime_helper": true,
+        "host_jiritsu": true,
+        "host_usb_lock": true,
+        "host_payload": true,
+        "script23": true,
+        "runner": true,
+        "preflight": true,
+        "deploy_wrapper": true,
+        "pnp_probe": true
+      }
+    },
+    "runner_ast_parses": {
+      "ok": true,
+      "bytes": 121253,
+      "sha256": "3765cef40aed031ad62febe9a0e276fd629757cc310ab8dfd461d48a8ba18ffa"
+    },
+    "runner_pins_match_manifest": {
+      "ok": true,
+      "pins": {
+        "PIN_MOD_SIZE": 104760,
+        "PIN_MOD_SHA": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+        "PIN_PACK_SIZE": 84032,
+        "PIN_PACK_SHA": "55b4ccbabefcd6b36bf77a825d10ff6604ad0d92f56a3b05dd5eca4551b938fc",
+        "PIN_BUNDLE_SIZE": 130396,
+        "PIN_BUNDLE_SHA": "b0154d00705f2519890c3b5510875621f55edd3713823389d24164665eaa82a9",
+        "PIN_BUNDLE_FNV": "d0d5f5f3",
+        "PIN_CORE_SIZE": 11032,
+        "PIN_CORE_SHA": "f38d18eb8433aa132e30773d0936ddd3786970a29f3f1f219e96965f7f2d06af",
+        "PIN_CORE_FNV": "01dfa030",
+        "PIN_REQ_SIZE": 1168,
+        "PIN_REQ_SHA": "e28a10863bd9a50800023967235583d1c1f2a0d7032b442713900cb40e9b9f65",
+        "PIN_REQ_FNV": "12e386f8",
+        "PIN_GUARD_SIZE": 13436,
+        "PIN_GUARD_SHA": "b471c99624910def3f0d315a8a6e2381e987a433774e28de8fb784c228666cc5",
+        "PIN_GUARD_FNV": "87d13be7",
+        "PIN_WATCHDOG_SHA": "dbb1898eff73382b8aaa35f4cc29362845b8930b3ab7acb205ac63cdfd71c1fe",
+        "PIN_SCRIPT23_SHA": "43497c3f60aed74f14a0fd519aed74b7571d434abb29808c1707023f9ac7208c"
+      }
+    },
+    "fix2_mod_identity_exact": {
+      "ok": true
+    },
+    "pack_identity_exact": {
+      "ok": true
+    },
+    "not_fix1_mod": {
+      "ok": true
+    },
+    "no_fix1_product_or_external_workspace_in_runner": {
+      "ok": true,
+      "machine_path_hit": null
+    },
+    "runner_inputs_statically_present": {
+      "ok": true,
+      "inputs": [
+        {
+          "role": "bundle",
+          "relative_path": "assets/bundle/ovl24-bundle.bin",
+          "present": true
+        },
+        {
+          "role": "mod",
+          "relative_path": "assets/mod/MenuOverlay.mod",
+          "present": true
+        },
+        {
+          "role": "pack",
+          "relative_path": "assets/pack/a7c2_ui.pack",
+          "present": true
+        },
+        {
+          "role": "watchdog",
+          "relative_path": "assets/runtime/a7c_sd_watchdog.sh",
+          "present": true
+        },
+        {
+          "role": "req",
+          "relative_path": "assets/runtime/mlv2.req",
+          "present": true
+        },
+        {
+          "role": "guard",
+          "relative_path": "assets/runtime/mlv2_guard_compact.elf",
+          "present": true
+        },
+        {
+          "role": "runtime_helper",
+          "relative_path": "assets/runtime/firstlight_run3.py",
+          "present": true
+        },
+        {
+          "role": "host_jiritsu",
+          "relative_path": "assets/host/a7c_jiritsu.py",
+          "present": true
+        },
+        {
+          "role": "host_usb_lock",
+          "relative_path": "assets/host/usb_lock.py",
+          "present": true
+        },
+        {
+          "role": "host_payload",
+          "relative_path": "assets/host/payload/launch.so",
+          "present": true
+        },
+        {
+          "role": "staging_script",
+          "relative_path": "scripts/mount-script-3a-steps1-23.sh",
+          "present": true
+        }
+      ]
+    },
+    "no_base_or_workspace_fallback": {
+      "ok": true
+    },
+    "runtime_subset_exports_used_by_runner": {
+      "ok": true
+    },
+    "host_root_loader_payload_pinned_for_ensure_root": {
+      "ok": true
+    },
+    "hot_0336_rejected_before_auth": {
+      "ok": true
+    },
+    "no_StopSenser_or_fallback_service_session_call": {
+      "ok": true,
+      "calls": []
+    },
+    "no_automatic_key_or_os_command_helpers": {
+      "ok": true
+    },
+    "f5_stock_zero_result_changed_gate": {
+      "ok": true
+    },
+    "f5_gate_before_pack_write_and_install": {
+      "ok": true
+    },
+    "single_install_call_cap_one_order": {
+      "ok": true,
+      "call_lines": [
+        2245
+      ],
+      "cap_pos": 101895,
+      "set_pos": 102146,
+      "call_pos": 102215
+    },
+    "no_return_no_retry_no_success_return_and_battery_10s": {
+      "ok": true
+    },
+    "no_return_note_explicit_stop": {
+      "ok": true
+    },
+    "single_60s_install_budget": {
+      "ok": true
+    },
+    "pack_exact_size_sha_state_machine_and_directory_gate": {
+      "ok": true
+    },
+    "pack_old_pin_rechecked_immediately_before_exact_write": {
+      "ok": true
+    },
+    "no_camera_write_to_forbidden_locations": {
+      "ok": true,
+      "calls": [
+        "put_file:'/tmp/jiritsu/a7c_sd_watchdog.sh'",
+        "put_file:'/tmp/jiritsu/c2.bin'",
+        "put_file:'/tmp_bt/mlv2_guard'",
+        "put_file:PACK_REMOTE",
+        "put_file:shell.ram + '/go'",
+        "put_file:shell.ram + '/input'",
+        "rm_file:'/tmp/jiritsu/c2.bin'",
+        "rm_file:PACK_REMOTE",
+        "rm_file:RAM + '/go'",
+        "rm_file:shell.ram + '/go'"
+      ]
+    },
+    "four_segment_staged_readback_gate": {
+      "ok": true
+    },
+    "watchdog_and_preclear_before_install": {
+      "ok": true
+    },
+    "version_lock_exact_string": {
+      "ok": true
+    },
+    "staging_23_commands_and_offsets": {
+      "ok": true
+    },
+    "windows_support_scripts_ascii": {
+      "ok": true
+    },
+    "wrapper_preflight_before_start_and_confirmation_flags": {
+      "ok": true
+    },
+    "pnp_probe_is_read_only_surface": {
+      "ok": true
+    }
+  },
+  "errors": [],
+  "runner_input_trace": [
+    {
+      "role": "bundle",
+      "relative_path": "assets/bundle/ovl24-bundle.bin",
+      "present": true
+    },
+    {
+      "role": "mod",
+      "relative_path": "assets/mod/MenuOverlay.mod",
+      "present": true
+    },
+    {
+      "role": "pack",
+      "relative_path": "assets/pack/a7c2_ui.pack",
+      "present": true
+    },
+    {
+      "role": "watchdog",
+      "relative_path": "assets/runtime/a7c_sd_watchdog.sh",
+      "present": true
+    },
+    {
+      "role": "req",
+      "relative_path": "assets/runtime/mlv2.req",
+      "present": true
+    },
+    {
+      "role": "guard",
+      "relative_path": "assets/runtime/mlv2_guard_compact.elf",
+      "present": true
+    },
+    {
+      "role": "runtime_helper",
+      "relative_path": "assets/runtime/firstlight_run3.py",
+      "present": true
+    },
+    {
+      "role": "host_jiritsu",
+      "relative_path": "assets/host/a7c_jiritsu.py",
+      "present": true
+    },
+    {
+      "role": "host_usb_lock",
+      "relative_path": "assets/host/usb_lock.py",
+      "present": true
+    },
+    {
+      "role": "host_payload",
+      "relative_path": "assets/host/payload/launch.so",
+      "present": true
+    },
+    {
+      "role": "staging_script",
+      "relative_path": "scripts/mount-script-3a-steps1-23.sh",
+      "present": true
+    }
+  ],
+  "ok": true
+}

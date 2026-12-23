@@ -1,0 +1,18 @@
+# Reviewed dependency lock for the company Windows PC.
+# Python 3.11 / 3.12 / 3.13, 64-bit.  Install only into this repo's .venv.
+# These pins are an external-environment input; wheels are not bundled.
+pyusb==1.3.1
+libusb-package==1.0.30.1
+pycryptodomex==3.24.2
+pycryptodome==4.6.0
+tlslite-ng==0.8.2
+asn1crypto==1.5.1
+axmlparserpy==0.0.4
+pycparser==2.17
+PyYAML==6.0.4
+comtypes==1.5.0
+pywin32==312
+pywin32-ctypes==0.2.3
+certifi==2026.11.20
+ecdsa==0.19.2
+packaging==26.4

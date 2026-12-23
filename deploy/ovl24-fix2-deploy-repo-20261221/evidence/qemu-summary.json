@@ -1,0 +1,62 @@
+{
+  "schema": "ovl24-fix2-qemu-summary-v1",
+  "status": "offline-evidence-only-not-real-device-GO",
+  "source_audit": "keys-truth-table-audit.json",
+  "main_scenario": "keys_fix2_hub_list",
+  "rc": 0,
+  "audit_ok": true,
+  "checks_total": 27,
+  "checks_passed": 27,
+  "physical_press_count": 29,
+  "press_sequence_matches": true,
+  "page_dispatch_in": [
+    4,
+    4,
+    3,
+    3,
+    4,
+    3,
+    3,
+    4,
+    3,
+    3
+  ],
+  "page_dispatch_depth": [
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0
+  ],
+  "gateway_opens": 3,
+  "page_open_counts": [
+    1,
+    2,
+    3
+  ],
+  "direction_reversed_events": 0,
+  "same_visual_fingerprint_04_gateway_level2": "38a0f9c451acde4f",
+  "same_visual_fingerprint_as_fix1_same_state": true,
+  "early_frames_00_03_raw_sha_equal_fix1": true,
+  "negative_controls": [
+    "double-swap mapper caught",
+    "wrong observer physical-code mapping caught"
+  ],
+  "other_columns": {
+    "ok": true,
+    "categories_matched": 8,
+    "categories_total": 8,
+    "source": "other-columns-regression.json",
+    "note": "fix2-custom vs fix1 custom baseline; rendering source unchanged"
+  },
+  "limitations": [
+    "QEMU/offline evidence only",
+    "fix2 still requires owner real-device acceptance",
+    "progress/adjust visual and touch are not accepted here"
+  ]
+}

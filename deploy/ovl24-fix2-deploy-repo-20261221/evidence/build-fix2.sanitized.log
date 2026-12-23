@@ -1,0 +1,563 @@
+# SANITIZED COPY of evidence/keys-fix2/build-fix2.log
+# Only host-specific workspace absolute paths were replaced by <workspace>/.
+# The original is preserved with the fix1 evidence; no build lines were removed.
+build_ovl24_keys_fix2.sh: line 1: ﻿#!/usr/bin/env: No such file or directory
+== OVL24 parent context SMOD v2 mod build (BSS=491520) ==
+/tmp/ccrTx68Y.s: Assembler messages:
+/tmp/ccrTx68Y.s:1029: Warning: setting incorrect section attributes for .text.ovdata
+/tmp/ccGw1Cad.s: Assembler messages:
+/tmp/ccGw1Cad.s:9328: Warning: setting incorrect section attributes for .text.ovdata
+/tmp/cc0Jj4du.s: Assembler messages:
+/tmp/cc0Jj4du.s:3902: Warning: setting incorrect section attributes for .text.ovdata
+/tmp/ccryDqOw.s: Assembler messages:
+/tmp/ccryDqOw.s:132: Warning: setting incorrect section attributes for .text.ovdata
+all objects prohibited relocs=0 (hard gate PASS; includes ABS32/RELATIVE/GOT)
+final ELF no prohibited relocations and no relocation sections (hard gate PASS)
+ELF text=104224 BSS=491520 code+BSS=595744 limit=614400 strict_lt=True
+wrote <workspace>/a7c-menu-overlay/build/ovl24-keys-fix2/ovl24_layout.h: native_api=0x0000b570 bridge_rt_bytes_sym=0x00018ea4
+{
+  "name": "A7CII OVL24 Parent Context",
+  "file": "<workspace>/a7c-menu-overlay/build/ovl24-keys-fix2/MenuOverlay_ovl24_parent_context.mod",
+  "code_bytes": 104224,
+  "hooks": 1,
+  "submenu_items": 0,
+  "size": 104760,
+  "sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+  "reloc_libs": {
+    "libObj.so": [
+      "0x5d00000",
+      "0x7190000"
+    ],
+    "viewUnified2.so": [
+      "0x155e6000",
+      "0x16385000"
+    ]
+  },
+  "reloc_words": [
+    {
+      "offset": "0xb4b4",
+      "value": "0x6317025",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4b8",
+      "value": "0x631723d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4c0",
+      "value": "0x6315423",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4c4",
+      "value": "0x631544d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4c8",
+      "value": "0x6327629",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4cc",
+      "value": "0x633cbfd",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4d0",
+      "value": "0x5e64271",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4d4",
+      "value": "0x5e646b3",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4d8",
+      "value": "0x5e641a9",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4dc",
+      "value": "0x5e64697",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4e0",
+      "value": "0x5e64173",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4e4",
+      "value": "0x5e159e1",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4e8",
+      "value": "0x5e16021",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4ec",
+      "value": "0x5e1556f",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4f0",
+      "value": "0x5e1564f",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4f4",
+      "value": "0x6313801",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb4f8",
+      "value": "0x6313751",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb50c",
+      "value": "0x62f05ef",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb510",
+      "value": "0x63138a1",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb514",
+      "value": "0x632cc49",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb518",
+      "value": "0x632c8eb",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb51c",
+      "value": "0x15a8a87d",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb520",
+      "value": "0x15a8a025",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb524",
+      "value": "0x632cb0d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb528",
+      "value": "0x16158540",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb52c",
+      "value": "0x15a8a7e1",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb530",
+      "value": "0x15a8a3bd",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb534",
+      "value": "0x65c2361",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb538",
+      "value": "0x65c2ac1",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb550",
+      "value": "0x659ffe1",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb554",
+      "value": "0x6313789",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb558",
+      "value": "0x63137a5",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb55c",
+      "value": "0x5e15629",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb560",
+      "value": "0x5e15603",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb564",
+      "value": "0x5e155dd",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb568",
+      "value": "0x5e1572b",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb56c",
+      "value": "0x631376d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb570",
+      "value": "0x6317025",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb574",
+      "value": "0x631723d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb578",
+      "value": "0x6315423",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb57c",
+      "value": "0x631544d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb580",
+      "value": "0x6327629",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb584",
+      "value": "0x633cbfd",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb588",
+      "value": "0x6313801",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb58c",
+      "value": "0x6313751",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb590",
+      "value": "0x63137c1",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb594",
+      "value": "0x6313a77",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb598",
+      "value": "0x6313d1d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb59c",
+      "value": "0x632cc49",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5a0",
+      "value": "0x632c8eb",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5a4",
+      "value": "0x5e2ec95",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5a8",
+      "value": "0x5e2ebf3",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5ac",
+      "value": "0x5e2e971",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5b0",
+      "value": "0x5e2eb75",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5b4",
+      "value": "0x5e2e9bb",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5b8",
+      "value": "0x5e2eb65",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5bc",
+      "value": "0x655df3b",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5c0",
+      "value": "0x631086d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5c4",
+      "value": "0x6310b51",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5c8",
+      "value": "0x655a717",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5cc",
+      "value": "0x655a857",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5d0",
+      "value": "0x655a95b",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5d4",
+      "value": "0x655aa07",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5d8",
+      "value": "0x655a9eb",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5dc",
+      "value": "0x655a881",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5e0",
+      "value": "0x655a785",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5e4",
+      "value": "0x634118d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5e8",
+      "value": "0x6384ea5",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5ec",
+      "value": "0x6384eb5",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5f0",
+      "value": "0x5e0daf0",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5f4",
+      "value": "0x5e0fa40",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5f8",
+      "value": "0x5e0e3d0",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb5fc",
+      "value": "0x5e09808",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb600",
+      "value": "0x5e085f0",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb604",
+      "value": "0x5e0faac",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb608",
+      "value": "0x5e0a1ac",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb60c",
+      "value": "0x5e0d74c",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb610",
+      "value": "0x5e4ce0d",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb614",
+      "value": "0x5e4d423",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb618",
+      "value": "0x5e4d3d5",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb61c",
+      "value": "0x15dcbb21",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb620",
+      "value": "0x15dcbab9",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb624",
+      "value": "0x15dcba49",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb628",
+      "value": "0x15dcba25",
+      "lib": "viewUnified2.so"
+    },
+    {
+      "offset": "0xb62c",
+      "value": "0x6312dcb",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb630",
+      "value": "0x6326a23",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb634",
+      "value": "0x6325883",
+      "lib": "libObj.so"
+    },
+    {
+      "offset": "0xb638",
+      "value": "0x63263b5",
+      "lib": "libObj.so"
+    }
+  ]
+}
+{
+  "ok": true,
+  "errors": [],
+  "mod_size": 104760,
+  "mod_sha256": "2210e24a149f6e8154e090ca4cd1279226fb8656bd454443588e5051b9c189b6",
+  "name": "A7CII OVL24 Parent Context",
+  "code_size": 104224,
+  "code_fnv1a32": "62a2a1be",
+  "bss_size": 491520,
+  "legacy_ovl20_bss": 393216,
+  "ovl21_native_bss_reserved": 65536,
+  "ovl21_native_runtime_bytes": 43712,
+  "ovl21_native_bss_headroom": 21816,
+  "ovl24_bridge_bss_reserved": 32768,
+  "ovl24_bridge_runtime_bytes": 28064,
+  "ovl24_bridge_bss_headroom": 4696,
+  "code_plus_bss": 595744,
+  "budget_max": 614400,
+  "rlc1": {
+    "nlib": 2,
+    "nrel": 88,
+    "libs": [
+      {
+        "name": "libObj.so",
+        "lo": "05d00000",
+        "hi": "07190000"
+      },
+      {
+        "name": "viewUnified2.so",
+        "lo": "155e6000",
+        "hi": "16385000"
+      }
+    ],
+    "ovl18_api_relocated": [
+      103903269,
+      103903805,
+      103896099,
+      103896141,
+      103970345,
+      104057853,
+      103888897,
+      103888721,
+      103888833,
+      103889527,
+      103890205,
+      103992393,
+      103991531,
+      98757781,
+      98757619,
+      98756977,
+      98757493,
+      98757051,
+      98757477,
+      106291003,
+      103876717,
+      103877457,
+      106276631,
+      106276951,
+      106277211,
+      106277383,
+      106277355,
+      106276993,
+      106276741,
+      104075661,
+      104353445,
+      104353461,
+      98622192,
+      98630208,
+      98624464,
+      98605064,
+      98600432,
+      98630316,
+      98607532,
+      98621260,
+      98881037,
+      98882595,
+      98882517,
+      366787361,
+      366787257,
+      366787145,
+      366787109,
+      103886283
+    ]
+  }
+}
